@@ -1,0 +1,155 @@
+{
+  "type": "FeatureCollection",
+  "id": "points",
+  "metadata": {
+    "dcterms:identifier": "points",
+    "dcterms:title": "Points Feature Collection",
+    "dcterms:description": "A FeatureCollection of POINT instances",
+    "geo:hasBoundingBox": {
+      "rdf:type": "http://www.opengis.net/ont/geosparql#Geometry",
+      "geo:asWKT": {
+        "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "value": "POLYGON ((150.467423 -33.491384, 150.467423 -34.3223631, 150.9920201 -34.3223631, 150.9920201 -33.491384, 150.467423 -33.491384))"
+      }
+    },
+    "rdf:subject": "https://example.com/dataset/geo-demo/points",
+    "@context": {
+      "dcterms": "http://purl.org/dc/terms/",
+      "geo": "http://www.opengis.net/ont/geosparql#",
+      "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "@vocab": "https://purl.org/geojson/vocab#"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "camerons-corner",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.00682,
+          -28.991121
+        ]
+      },
+      "properties": {
+        "dcterms:identifier": "camerons-corner",
+        "dcterms:title": "Cameron's Corner Point",
+        "geo:sfWithin": "https://example.com/dataset/geo-demo/australia",
+        "rdf:subject": "https://example.com/dataset/geo-demo/camerons-corner",
+        "@context": {
+          "dcterms": "http://purl.org/dc/terms/",
+          "geo": "http://www.opengis.net/ont/geosparql#",
+          "@vocab": "https://purl.org/geojson/vocab#"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shorncliffe-point-1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          153.080619,
+          -27.333653
+        ]
+      },
+      "properties": {
+        "dcterms:identifier": "shorncliffe-point-1",
+        "dcterms:title": "Shorncliffe Point 1",
+        "geo:sfWithin": "https://example.com/dataset/geo-demo/queensland",
+        "rdf:subject": "https://example.com/dataset/geo-demo/shorncliffe-point-1",
+        "@context": {
+          "dcterms": "http://purl.org/dc/terms/",
+          "geo": "http://www.opengis.net/ont/geosparql#",
+          "@vocab": "https://purl.org/geojson/vocab#"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shorncliffe-point-2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          153.088001,
+          -27.328353
+        ]
+      },
+      "properties": {
+        "dcterms:identifier": "shorncliffe-point-2",
+        "dcterms:title": "Shorncliffe Point 2",
+        "geo:sfWithin": "https://example.com/dataset/geo-demo/queensland",
+        "rdf:subject": "https://example.com/dataset/geo-demo/shorncliffe-point-2",
+        "@context": {
+          "dcterms": "http://purl.org/dc/terms/",
+          "geo": "http://www.opengis.net/ont/geosparql#",
+          "@vocab": "https://purl.org/geojson/vocab#"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shorncliffe-point-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              152.836241,
+              -27.075303
+            ],
+            [
+              152.836241,
+              -27.575303
+            ],
+            [
+              153.336241,
+              -27.575303
+            ],
+            [
+              153.336241,
+              -27.075303
+            ],
+            [
+              152.836241,
+              -27.075303
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "dcterms:identifier": "shorncliffe-point-3",
+        "dcterms:title": "Shorncliffe Point 3",
+        "geo:sfWithin": "https://example.com/dataset/geo-demo/queensland",
+        "rdf:subject": "https://example.com/dataset/geo-demo/shorncliffe-point-3",
+        "@context": {
+          "dcterms": "http://purl.org/dc/terms/",
+          "geo": "http://www.opengis.net/ont/geosparql#",
+          "@vocab": "https://purl.org/geojson/vocab#"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wyvenhoe",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          152.628252,
+          -27.329887
+        ]
+      },
+      "properties": {
+        "dcterms:identifier": "wyvenhoe",
+        "dcterms:title": "Wyvenhoe Point",
+        "geo:sfWithin": "https://example.com/dataset/geo-demo/queensland",
+        "rdf:subject": "https://example.com/dataset/geo-demo/wyvenhoe",
+        "@context": {
+          "dcterms": "http://purl.org/dc/terms/",
+          "geo": "http://www.opengis.net/ont/geosparql#",
+          "@vocab": "https://purl.org/geojson/vocab#"
+        }
+      }
+    }
+  ]
+}

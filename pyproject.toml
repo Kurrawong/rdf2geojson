@@ -1,10 +1,10 @@
 [tool.poetry]
 name = "rdf2geojson"
-version = "0.10.0"
+version = "0.10.1"
 description = "A Python package that converts any RDF to GeoJSON"
 authors = ["Ashley Sommer <ashley.sommer@dcceew.gov.au>"]
-license = "BSD 3-Clause"
-readme = "README.adoc"
+license = "BSD-3-Clause"
+readme = "README.md"
 packages = [{include = "rdf2geojson"}]
 
 [tool.poetry.dependencies]
