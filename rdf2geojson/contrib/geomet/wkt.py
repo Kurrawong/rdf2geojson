@@ -125,8 +125,12 @@ def _iri_to_srid(iri):
 
 
 def loads(string):
-    """
-    Construct a GeoJSON `dict` from WKT (`string`).
+    """Construct a GeoJSON geometry from WKT.
+
+    EPSG-tagged geographic coordinates normally follow latitude/longitude
+    order. Accept longitude/latitude when the declared order would produce
+    an impossible latitude, as some sources mix both conventions. Ambiguous
+    positions retain the declared axis order; extra ordinates are preserved.
     """
     tokens = _tokenize_wkt(string)
     geom_type_or_srid = next(tokens)
@@ -163,6 +167,7 @@ def loads(string):
 
     # Put the peeked element back on the head of the token generator
     tokens = itertools.chain([peek], tokens)
+    geographic_srid = str(srid) in {"4326", "4283", "7844"}
     reverse_axes = False
     if srid == "CRS84" or srid == "crs84":
         srid = None
@@ -174,9 +179,38 @@ def loads(string):
         reverse_axes = True
 
     result = importer(tokens, string, reverse_axes=reverse_axes)
+    if reverse_axes and geographic_srid:
+        _repair_geographic_axis_order(result)
     if srid is not None:
         result["meta"] = {"srid": int(srid)}
     return result
+
+
+def _repair_geographic_axis_order(geometry):
+    """Repair unambiguous axis inversions in a parsed geographic geometry.
+
+    Parsing has already applied the declared latitude-first axis order.
+    Undo it only when latitude is impossible and the alternative is valid.
+    Recurse through every geometry type without changing extra ordinates.
+    """
+    if geometry["type"] == "GeometryCollection":
+        for child in geometry["geometries"]:
+            _repair_geographic_axis_order(child)
+        return
+    _repair_geographic_positions(geometry["coordinates"])
+
+
+def _repair_geographic_positions(coordinates):
+    """Repair inverted geographic positions in a nested coordinate array."""
+    if not coordinates:
+        return
+    if isinstance(coordinates[0], (int, float)):
+        longitude, latitude = coordinates[:2]
+        if 90 < abs(latitude) <= 180 and abs(longitude) <= 90:
+            coordinates[:2] = [latitude, longitude]
+    else:
+        for child in coordinates:
+            _repair_geographic_positions(child)
 
 
 def _tokenize_wkt(string):
