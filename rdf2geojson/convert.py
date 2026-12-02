@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Callable, Mapping
 from functools import lru_cache
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -282,12 +283,13 @@ def parse_geometry(
     # TODO: support all other GeoSPARQL 1.1 datatypes other than DGGS - GML, KML
     """Parse a GeoSPARQL WKT or GeoJSON literal into a GeoJSON geometry.
 
+    Normalize polygon exteriors counterclockwise and holes clockwise.
     Raise NotImplementedError for GML or KML, and ValueError for other datatypes.
     """
     if geom.datatype == GEO.wktLiteral:
-        return GeoJSON.to_instance(wkt.loads(geom))
+        geometry = GeoJSON.to_instance(wkt.loads(geom))
     elif geom.datatype == GEO.geoJSONLiteral:
-        return geojson_loads(geom)
+        geometry = geojson_loads(geom)
     elif geom.datatype in [GEO.gmlLiteral, GEO.kmlLiteral]:
         raise NotImplementedError(
             "This GeoSPARQL geometry serialization format is not yet handled but "
@@ -298,6 +300,62 @@ def parse_geometry(
             "The serialization format of the supplied geometry is not one of "
             "GeoSPARQL 1.1's other than DGGS, as required"
         )
+    _orient_geometry_rings(geometry)
+    return geometry
+
+
+def _orient_geometry_rings(geometry: dict) -> None:
+    """Apply GeoJSON's right-hand rule without changing positions or metadata.
+
+    Exterior rings are counterclockwise and holes clockwise. Recurse into
+    multipolygons and geometry collections; leave zero-area rings unchanged.
+    """
+    if geometry["type"] == "GeometryCollection":
+        for child in geometry["geometries"]:
+            _orient_geometry_rings(child)
+    elif geometry["type"] in {"Polygon", "MultiPolygon"}:
+        polygons = (
+            [geometry["coordinates"]]
+            if geometry["type"] == "Polygon"
+            else geometry["coordinates"]
+        )
+        for polygon in polygons:
+            for index, ring in enumerate(polygon):
+                if not ring:
+                    continue
+                # Translate to the first vertex to limit cancellation error.
+                origin_x, origin_y = ring[0][:2]
+                area = sum(
+                    (a[0] - origin_x) * (b[1] - origin_y)
+                    - (b[0] - origin_x) * (a[1] - origin_y)
+                    for a, b in pairwise(ring)
+                )
+                if (index == 0 and area < 0) or (index > 0 and area > 0):
+                    ring.reverse()
+
+
+def _ensure_unique_feature_ids(
+    features: list[Feature], source_key: str
+) -> list[Feature]:
+    """Keep unique IDs and replace collisions with source IRIs deterministically.
+
+    Reserve existing unique IDs, including custom iri2id results. If a full
+    source IRI also collides, append a numeric suffix without dropping features.
+    """
+    counts = Counter(feature["id"] for feature in features)
+    used = {identifier for identifier, count in counts.items() if count == 1}
+    for feature in sorted(features, key=lambda item: item["properties"][source_key]):
+        if counts[feature["id"]] == 1:
+            continue
+        source = feature["properties"][source_key]
+        identifier = source
+        suffix = 2
+        while identifier in used:
+            identifier = f"{source}#{suffix}"
+            suffix += 1
+        feature["id"] = identifier
+        used.add(identifier)
+    return features
 
 
 def _extract_geoms(g: SourceGraph, pred, obj, recurse=0, with_coords=False) -> list:
@@ -1227,7 +1285,7 @@ def get_converted_features(
         feature_finder = g.objects(fc, RDFS.member)
     else:
         feature_finder = g.subjects(RDFType, GEO_Feature)
-    for f in feature_finder:
+    for f in dict.fromkeys(feature_finder):
         # TODO: handle multiple Geometries per Feature
         default_geometry = None
         centroid = None
@@ -1442,7 +1500,7 @@ def get_converted_features(
             use_geometry = centroid[0]
         if use_geometry is not None:
             fs.append(Feature(_id, geometry=use_geometry, properties=props, **extras))
-    return fs
+    return _ensure_unique_feature_ids(fs, "rdf:subject")
 
 
 def get_converted_features_for_human(
@@ -1459,7 +1517,7 @@ def get_converted_features_for_human(
         feature_finder = g.objects(fc, RDFS.member)
     else:
         feature_finder = g.subjects(RDFType, GEO_Feature)
-    for f in feature_finder:
+    for f in dict.fromkeys(feature_finder):
         # TODO: handle multiple Geometries per Feature
         default_geometry = None
         centroid = None
@@ -1843,7 +1901,7 @@ def get_converted_features_for_human(
         if use_geometry is not None:
             fs.append(Feature(_id, geometry=use_geometry, properties=props, **extras))
 
-    return fs
+    return _ensure_unique_feature_ids(fs, "uri")
 
 
 def convert(
@@ -1862,6 +1920,8 @@ def convert(
         do_validate: Validate RDF against GeoSPARQL SHACL shapes before conversion.
             Must be false for an Oxigraph store.
         iri2id: Optional callback mapping source IRIs to output identifiers.
+            Colliding identifiers fall back to full source IRIs, with numeric
+            suffixes if necessary, so distinct features retain unique IDs.
         kind: Use "human" for display labels and flattened observations; other
             values use machine-oriented properties.
         fc_uri: Restrict conversion to a specific feature collection.
