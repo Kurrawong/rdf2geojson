@@ -12,6 +12,7 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 import json
+
 from ._exception import InvalidGeoJSONException
 
 
@@ -50,7 +51,7 @@ def loads(string):
     elif "points" in data:
         return _esri_to_geojson_convert["points"](data)
     else:
-        raise InvalidGeoJSONException("Invalid EsriJSON: %s" % string)
+        raise InvalidGeoJSONException(f"Invalid EsriJSON: {string}")
 
 
 def dump(obj, dest_file, srid=None):
@@ -70,11 +71,11 @@ def dumps(obj, srid=None):
         The default SRID value if none is present.
 
     """
-    if "type" in obj and obj["type"].lower() in _gj_to_esri.keys():
+    if "type" in obj and obj["type"].lower() in _gj_to_esri:
         convert = _gj_to_esri[obj["type"].lower()]
         return convert(obj, srid=srid)
     else:
-        raise InvalidGeoJSONException("Invalid GeoJSON type %s" % obj)
+        raise InvalidGeoJSONException(f"Invalid GeoJSON type {obj}")
 
 
 def _extract_geojson_srid(obj):
@@ -174,6 +175,7 @@ def _to_gj_polygon(obj):
     """
 
     def split_part(a_part):
+        """Yield coordinate parts separated by None, dropping dimensions beyond x and y."""
         part_list = []
         for item in a_part:
             if item is None:

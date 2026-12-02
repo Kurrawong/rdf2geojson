@@ -14,11 +14,9 @@
 import io
 import itertools
 import tokenize
-from ctypes import c_char
 
-from ._exception import InvalidGeoJSONException
 from . import util
-
+from ._exception import InvalidGeoJSONException
 
 INVALID_WKT_FMT = "Invalid WKT: `%s`"
 
@@ -67,9 +65,9 @@ def dumps(obj, decimals=16):
         else:
             # Geom has no coordinate values at all, and must be empty.
             if len(list(util.flatten_multi_dim(obj["coordinates"]))) == 0:
-                return "%s EMPTY" % geom_type.upper()
+                return f"{geom_type.upper()} EMPTY"
     except KeyError:
-        raise InvalidGeoJSONException("Invalid GeoJSON: %s" % obj)
+        raise InvalidGeoJSONException(f"Invalid GeoJSON: {obj}")
 
     # Try to get the SRID from `meta.srid`
     meta_srid = obj.get("meta", {}).get("srid")
@@ -92,9 +90,10 @@ def dumps(obj, decimals=16):
 
 
 def _assert_next_token(sequence, expected):
+    """Consume the next token and raise ValueError if it differs from expected."""
     next_token = next(sequence)
     if not next_token == expected:
-        raise ValueError('Expected "%s" but found "%s"' % (expected, next_token))
+        raise ValueError(f'Expected "{expected}" but found "{next_token}"')
 
 
 def _iri_to_srid(iri):
@@ -104,10 +103,8 @@ def _iri_to_srid(iri):
     :return:
     """
     lower_iri = iri.lower()
-    if lower_iri.startswith("http://") or lower_iri.startswith("https://"):
-        if "opengis.net/def/crs/epsg/" in lower_iri:
-            srid = iri.rsplit("/", 1)[-1]
-        elif "epsg.io/" in lower_iri:
+    if lower_iri.startswith(("http://", "https://")):
+        if "opengis.net/def/crs/epsg/" in lower_iri or "epsg.io/" in lower_iri:
             srid = iri.rsplit("/", 1)[-1]
         elif "opengis.net/def/crs/ogc/" in lower_iri:
             srid = iri.rsplit("/", 1)[-1]
@@ -142,11 +139,7 @@ def loads(string):
         _assert_next_token(tokens, ";")
         # We expected the geometry type to be next:
         geom_type = next(tokens)
-    elif (
-        geom_type_or_srid.startswith("http:")
-        or geom_type_or_srid.startswith("https:")
-        or geom_type_or_srid.startswith("urn:")
-    ):
+    elif geom_type_or_srid.startswith(("http:", "https:", "urn:")):
         srid = _iri_to_srid(geom_type_or_srid)
         if srid is NotImplemented:
             raise ValueError(
@@ -164,9 +157,9 @@ def loads(string):
     peek = next(tokens)
     if peek == "EMPTY":
         if geom_type == "GEOMETRYCOLLECTION":
-            return dict(type="GeometryCollection", geometries=[])
+            return {"type": "GeometryCollection", "geometries": []}
         else:
-            return dict(type=_type_map_caps_to_mixed[geom_type], coordinates=[])
+            return {"type": _type_map_caps_to_mixed[geom_type], "coordinates": []}
 
     # Put the peeked element back on the head of the token generator
     tokens = itertools.chain([peek], tokens)
@@ -235,7 +228,8 @@ def _tokenize_wkt(string):
 
 
 def _unsupported_geom_type(geom_type):
-    raise ValueError("Unsupported geometry type '%s'" % geom_type)
+    """Raise ValueError for an unsupported geometry type."""
+    raise ValueError(f"Unsupported geometry type '{geom_type}'")
 
 
 def _round_and_pad(value, decimals):
@@ -262,7 +256,7 @@ def _round_and_pad(value, decimals):
     rounded = round(value, decimals)
 
     if "e" in repr(rounded):
-        rounded = format(rounded, ".{}f".format(decimals))
+        rounded = format(rounded, f".{decimals}f")
     else:
         rounded = repr(rounded)
     rounded += "0" * (decimals - len(rounded.split(".")[1]))
@@ -290,9 +284,9 @@ def _dump_point(obj, decimals, reverse_axes=False):
         if len(coords) > 1 and reverse_axes:
             coords = coords[::]  # make a copy to avoid modifying the original
             coords[0:2] = coords[1::-1]
-        fmt = "(%s)" % (" ".join(_round_and_pad(c, decimals) for c in coords))
+        fmt = "({})".format(" ".join(_round_and_pad(c, decimals) for c in coords))
 
-    return "POINT %s" % fmt
+    return f"POINT {fmt}"
 
 
 def _dump_linestring(obj, decimals, reverse_axes=False):
@@ -313,9 +307,9 @@ def _dump_linestring(obj, decimals, reverse_axes=False):
                 pt = pt[::]  # make a copy to avoid modifying the original
                 pt[0:2] = pt[1::-1]
             coord_strings.append(" ".join(_round_and_pad(c, decimals) for c in pt))
-        fmt = "(%s)" % ", ".join(coord_strings)
+        fmt = "({})".format(", ".join(coord_strings))
 
-    return "LINESTRING %s" % fmt
+    return f"LINESTRING {fmt}"
 
 
 def _dump_polygon(obj, decimals, reverse_axes=False):
@@ -339,9 +333,9 @@ def _dump_polygon(obj, decimals, reverse_axes=False):
                     pt[0:2] = pt[1::-1]
                 ring_coords.append(" ".join(_round_and_pad(c, decimals) for c in pt))
             ring_collection.append(", ".join(ring_coords))
-        fmt = "(%s)" % ", ".join("(%s)" % r for r in ring_collection)
+        fmt = "({})".format(", ".join(f"({r})" for r in ring_collection))
 
-    return "POLYGON %s" % fmt
+    return f"POLYGON {fmt}"
 
 
 def _dump_multipoint(obj, decimals, reverse_axes=False):
@@ -363,9 +357,9 @@ def _dump_multipoint(obj, decimals, reverse_axes=False):
                 pt[0:2] = pt[1::-1]
             point_strings.append(" ".join(_round_and_pad(c, decimals) for c in pt))
         # Add parens around each point.
-        fmt = "(%s)" % ", ".join("(%s)" % pt for pt in point_strings)
+        fmt = "({})".format(", ".join(f"({pt})" for pt in point_strings))
 
-    return "MULTIPOINT %s" % fmt
+    return f"MULTIPOINT {fmt}"
 
 
 def _dump_multilinestring(obj, decimals, reverse_axes=False):
@@ -388,11 +382,11 @@ def _dump_multilinestring(obj, decimals, reverse_axes=False):
                     pt = pt[::]  # make a copy to avoid modifying the real point
                     pt[0:2] = pt[1::-1]
                 linestr_points.append(" ".join(_round_and_pad(c, decimals) for c in pt))
-            linestrs.append("(%s)" % ", ".join(linestr_points))
+            linestrs.append("({})".format(", ".join(linestr_points)))
         # Add parens around each linestring.
-        fmt = "(%s)" % ", ".join(ls for ls in linestrs)
+        fmt = "({})".format(", ".join(ls for ls in linestrs))
 
-    return "MULTILINESTRING %s" % fmt
+    return f"MULTILINESTRING {fmt}"
 
 
 def _dump_multipolygon(obj, decimals, reverse_axes=False):
@@ -419,13 +413,13 @@ def _dump_multipolygon(obj, decimals, reverse_axes=False):
                         " ".join(_round_and_pad(c, decimals) for c in pt)
                     )
                 # Join the points in a ring, and wrap in parens
-                ring_strings.append("(%s)" % ", ".join(ring_points))
+                ring_strings.append("({})".format(", ".join(ring_points)))
             # Join the rings in a polygon, and wrap in parens
-            polygon_strings.append("(%s)" % ", ".join(ring_strings))
+            polygon_strings.append("({})".format(", ".join(ring_strings)))
         # join the polygons in the multipolygon
-        fmt = "(%s)" % ", ".join(polygon_strings)
+        fmt = "({})".format(", ".join(polygon_strings))
 
-    return "MULTIPOLYGON %s" % fmt
+    return f"MULTIPOLYGON {fmt}"
 
 
 def _dump_geometrycollection(obj, decimals, reverse_axes=False):
@@ -450,8 +444,8 @@ def _dump_geometrycollection(obj, decimals, reverse_axes=False):
                     geom, decimals, reverse_axes=reverse_axes
                 )
             )
-        fmt = "(%s)" % ",".join(geoms_wkt)
-    return "GEOMETRYCOLLECTION %s" % fmt
+        fmt = "({})".format(",".join(geoms_wkt))
+    return f"GEOMETRYCOLLECTION {fmt}"
 
 
 def _load_point(tokens, string, reverse_axes=False):
@@ -473,8 +467,8 @@ def _load_point(tokens, string, reverse_axes=False):
     next_token = next(tokens)
 
     if next_token == "EMPTY":
-        return dict(type="Point", coordinates=[])
-    elif not next_token == "(":
+        return {"type": "Point", "coordinates": []}
+    elif next_token != "(":
         raise ValueError(INVALID_WKT_FMT % string)
 
     coords = []
@@ -491,7 +485,7 @@ def _load_point(tokens, string, reverse_axes=False):
     if reverse_axes:
         coords[0:2] = coords[1::-1]
 
-    return dict(type="Point", coordinates=coords)
+    return {"type": "Point", "coordinates": coords}
 
 
 def _load_linestring(tokens, string, reverse_axes=False):
@@ -505,8 +499,8 @@ def _load_linestring(tokens, string, reverse_axes=False):
     next_token = next(tokens)
 
     if next_token == "EMPTY":
-        return dict(type="LineString", coordinates=[])
-    elif not next_token == "(":
+        return {"type": "LineString", "coordinates": []}
+    elif next_token != "(":
         raise ValueError(INVALID_WKT_FMT % string)
 
     # a list of lists
@@ -535,7 +529,7 @@ def _load_linestring(tokens, string, reverse_axes=False):
     except tokenize.TokenError:
         raise ValueError(INVALID_WKT_FMT % string)
 
-    return dict(type="LineString", coordinates=coords)
+    return {"type": "LineString", "coordinates": coords}
 
 
 def _load_polygon(tokens, string, reverse_axes=False):
@@ -548,7 +542,7 @@ def _load_polygon(tokens, string, reverse_axes=False):
     """
     next_token = next(tokens)
     if next_token == "EMPTY":
-        return dict(type="Polygon", coordinates=[])
+        return {"type": "Polygon", "coordinates": []}
 
     open_parens = next(tokens), next_token
     if not open_parens == ("(", "("):
@@ -598,7 +592,7 @@ def _load_polygon(tokens, string, reverse_axes=False):
     except tokenize.TokenError:
         raise ValueError(INVALID_WKT_FMT % string)
 
-    return dict(type="Polygon", coordinates=coords)
+    return {"type": "Polygon", "coordinates": coords}
 
 
 def _load_multipoint(tokens, string, reverse_axes=False):
@@ -612,8 +606,8 @@ def _load_multipoint(tokens, string, reverse_axes=False):
     next_token = next(tokens)
 
     if next_token == "EMPTY":
-        return dict(type="MultiPoint", coordinates=[])
-    elif not next_token == "(":
+        return {"type": "MultiPoint", "coordinates": []}
+    elif next_token != "(":
         raise ValueError(INVALID_WKT_FMT % string)
 
     coords = []
@@ -650,7 +644,7 @@ def _load_multipoint(tokens, string, reverse_axes=False):
             pt[0:2] = pt[1::-1]
         coords.append(pt)
 
-    return dict(type="MultiPoint", coordinates=coords)
+    return {"type": "MultiPoint", "coordinates": coords}
 
 
 def _load_multipolygon(tokens, string, reverse_axes=False):
@@ -664,8 +658,8 @@ def _load_multipolygon(tokens, string, reverse_axes=False):
     next_token = next(tokens)
 
     if next_token == "EMPTY":
-        return dict(type="MultiPolygon", coordinates=[])
-    elif not next_token == "(":
+        return {"type": "MultiPolygon", "coordinates": []}
+    elif next_token != "(":
         raise ValueError(INVALID_WKT_FMT % string)
 
     polygons = []
@@ -681,7 +675,7 @@ def _load_multipolygon(tokens, string, reverse_axes=False):
             # If we reach this, the WKT is not valid.
             raise ValueError(INVALID_WKT_FMT % string)
 
-    return dict(type="MultiPolygon", coordinates=polygons)
+    return {"type": "MultiPolygon", "coordinates": polygons}
 
 
 def _load_multilinestring(tokens, string, reverse_axes=False):
@@ -695,8 +689,8 @@ def _load_multilinestring(tokens, string, reverse_axes=False):
     next_token = next(tokens)
 
     if next_token == "EMPTY":
-        return dict(type="MultiLineString", coordinates=[])
-    elif not next_token == "(":
+        return {"type": "MultiLineString", "coordinates": []}
+    elif next_token != "(":
         raise ValueError(INVALID_WKT_FMT % string)
 
     linestrs = []
@@ -712,7 +706,7 @@ def _load_multilinestring(tokens, string, reverse_axes=False):
             # If we reach this, the WKT is not valid.
             raise ValueError(INVALID_WKT_FMT % string)
 
-    return dict(type="MultiLineString", coordinates=linestrs)
+    return {"type": "MultiLineString", "coordinates": linestrs}
 
 
 def _load_geometrycollection(tokens, string, reverse_axes=False):
@@ -729,12 +723,12 @@ def _load_geometrycollection(tokens, string, reverse_axes=False):
     next_token = next(tokens)
 
     if next_token == "EMPTY":
-        return dict(type="GeometryCollection", geometries=[])
-    elif not next_token == "(":
+        return {"type": "GeometryCollection", "geometries": []}
+    elif next_token != "(":
         raise ValueError(INVALID_WKT_FMT % string)
 
     geoms = []
-    result = dict(type="GeometryCollection", geometries=geoms)
+    result = {"type": "GeometryCollection", "geometries": geoms}
     while True:
         try:
             t = next(tokens)
@@ -774,12 +768,12 @@ _loads_registry = {
     "GEOMETRYCOLLECTION": _load_geometrycollection,
 }
 
-_type_map_caps_to_mixed = dict(
-    POINT="Point",
-    LINESTRING="LineString",
-    POLYGON="Polygon",
-    MULTIPOINT="MultiPoint",
-    MULTILINESTRING="MultiLineString",
-    MULTIPOLYGON="MultiPolygon",
-    GEOMETRYCOLLECTION="GeometryCollection",
-)
+_type_map_caps_to_mixed = {
+    "POINT": "Point",
+    "LINESTRING": "LineString",
+    "POLYGON": "Polygon",
+    "MULTIPOINT": "MultiPoint",
+    "MULTILINESTRING": "MultiLineString",
+    "MULTIPOLYGON": "MultiPolygon",
+    "GEOMETRYCOLLECTION": "GeometryCollection",
+}

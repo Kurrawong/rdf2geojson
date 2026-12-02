@@ -1,20 +1,30 @@
 from __future__ import annotations
 
-from rdflib.namespace import TIME, XSD, RDF
 from rdflib.graph import Graph
+from rdflib.namespace import RDF, TIME, XSD
 from rdflib.term import BNode, Literal, URIRef
-from typing import Union
 
-def temporal_to_string(graph: Graph, temporal: Union[URIRef,BNode,Literal]) -> str:
+
+def temporal_to_string(graph: Graph, temporal: URIRef | BNode | Literal) -> str:
+    """Render an RDF literal or OWL-Time node as a display string.
+
+    Follow hasTime, interval boundaries, and XSD temporal values recursively.
+    Render intervals as beginning - end and return a diagnostic string when
+    no supported representation is found.
+    """
     if isinstance(temporal, Literal):
         if temporal.datatype:
-            if temporal.datatype == XSD.string or temporal.datatype == RDF.langString:
-                return str(temporal)
-            elif temporal.datatype == XSD.dateTime or \
-                    temporal.datatype == XSD.date or \
-                    temporal.datatype == XSD.dateTimeStamp:
-                return str(temporal)
-            elif temporal.datatype == XSD.gYear or temporal.datatype == XSD.gYearMonth:
+            if (
+                temporal.datatype == XSD.string
+                or temporal.datatype == RDF.langString
+                or (
+                    temporal.datatype == XSD.dateTime
+                    or temporal.datatype == XSD.date
+                    or temporal.datatype == XSD.dateTimeStamp
+                )
+                or temporal.datatype == XSD.gYear
+                or temporal.datatype == XSD.gYearMonth
+            ):
                 return str(temporal)
         else:
             return str(temporal)
@@ -48,5 +58,3 @@ def temporal_to_string(graph: Graph, temporal: Union[URIRef,BNode,Literal]) -> s
     if len(has_in_xsd_gyear) > 0:
         return temporal_to_string(graph, has_in_xsd_gyear[0])
     return "Cannot convert time to string: " + str(temporal)
-
-

@@ -1,35 +1,52 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from functools import lru_cache
-from typing import Union, Optional, Any, Callable
-
-from rdflib import BNode, Graph, Literal, URIRef
-from rdflib.namespace import GEO, RDF, RDFS, SDO, DCTERMS, SOSA, XSD, SKOS, TIME, Namespace, NamespaceManager
+from pathlib import Path
+from typing import Any
 
 from geojson import (
-    FeatureCollection,
     Feature,
-    GeometryCollection,
-    MultiPolygon,
-    Polygon,
-    MultiLineString,
-    LineString,
-    MultiPoint,
-    Point,
+    FeatureCollection,
     GeoJSON,
-    loads as geojson_loads,
+    GeometryCollection,
+    LineString,
+    MultiLineString,
+    MultiPoint,
+    MultiPolygon,
+    Point,
+    Polygon,
+)
+from geojson import (
     dumps as geojson_dumps,
 )
+from geojson import (
+    loads as geojson_loads,
+)
 from pyshacl import validate
-from pathlib import Path
+from rdflib import BNode, Graph, Literal, URIRef
+from rdflib.namespace import (
+    DCTERMS,
+    GEO,
+    RDF,
+    RDFS,
+    SDO,
+    SKOS,
+    SOSA,
+    TIME,
+    XSD,
+    Namespace,
+    NamespaceManager,
+)
+
 from .contrib.geomet import wkt
 from .time_ont import temporal_to_string
 
 try:
+    from oxrdflib._converter import from_ox, to_ox
     from pyoxigraph import Store as OxiStore
-    from oxrdflib._converter import to_ox, from_ox
+
     use_oxigraph = True
 except ImportError:
     OxiStore = to_ox = from_ox = None
@@ -53,18 +70,35 @@ PrezLabel = PREZ.label
 PrezValue = PREZ.value
 RDFType = RDF.type
 
-observation_temporal_predicates = [SCHEMA.temporal, SOSA.phenomenonTime, TERN.resultDateTime, SOSA.resultTime]
+observation_temporal_predicates = [
+    SCHEMA.temporal,
+    SOSA.phenomenonTime,
+    TERN.resultDateTime,
+    SOSA.resultTime,
+]
 
-class SourceGraph():
-    def __init__(self, graph: Graph, iri2id: Optional[Callable[[URIRef], str]] = None, namespace_manager: Optional[NamespaceManager] = None):
+
+class SourceGraph:
+    def __init__(
+        self,
+        graph: Graph,
+        iri2id: Callable[[URIRef], str] | None = None,
+        namespace_manager: NamespaceManager | None = None,
+    ):
+        """Wrap an RDFLib graph or Oxigraph store with a shared query interface.
+
+        An Oxigraph store requires an explicit namespace manager.
+        """
         if use_oxigraph:
             is_oxigraph = isinstance(graph, OxiStore)
         else:
             is_oxigraph = False
-        
+
         if is_oxigraph:
             if namespace_manager is None:
-                raise ValueError("When using an Oxigraph Store, a NamespaceManager must be provided.")
+                raise ValueError(
+                    "When using an Oxigraph Store, a NamespaceManager must be provided."
+                )
             self.namespace_manager = namespace_manager
         else:
             if namespace_manager is None:
@@ -75,52 +109,84 @@ class SourceGraph():
         self.iri2id = iri2id
         self.is_oxigraph = is_oxigraph
 
-    def subjects(self, predicate: URIRef, object_: URIRef|BNode|Literal, **kwargs):
+    def subjects(self, predicate: URIRef, object_: URIRef | BNode | Literal, **kwargs):
+        """Return subjects matching the predicate and object in the active backend."""
         if self.is_oxigraph:
             store: OxiStore = self.graph_or_store
-            return { from_ox(q[0]) for q in store.quads_for_pattern(None, to_ox(predicate), to_ox(object_), None) }
+            return {
+                from_ox(q[0])
+                for q in store.quads_for_pattern(
+                    None, to_ox(predicate), to_ox(object_), None
+                )
+            }
         else:
             graph: Graph = self.graph_or_store
             return graph.subjects(predicate, object_, **kwargs)
 
-    def objects(self, subject: URIRef|BNode|Literal, predicate: URIRef, **kwargs):
+    def objects(self, subject: URIRef | BNode | Literal, predicate: URIRef, **kwargs):
+        """Return objects matching the subject and predicate in the active backend."""
         if self.is_oxigraph:
             store: OxiStore = self.graph_or_store
-            return { from_ox(q[2]) for q in store.quads_for_pattern(to_ox(subject), to_ox(predicate), None, None) }
+            return {
+                from_ox(q[2])
+                for q in store.quads_for_pattern(
+                    to_ox(subject), to_ox(predicate), None, None
+                )
+            }
         else:
             graph: Graph = self.graph_or_store
             return graph.objects(subject, predicate, **kwargs)
-    
-    def predicate_objects(self, subject: URIRef|BNode|Literal, **kwargs):
+
+    def predicate_objects(self, subject: URIRef | BNode | Literal, **kwargs):
+        """Return predicate/object pairs for a subject in the active backend."""
         if self.is_oxigraph:
             store: OxiStore = self.graph_or_store
-            return { (from_ox(q[1]), from_ox(q[2])) for q in store.quads_for_pattern(to_ox(subject), None, None, None) }
+            return {
+                (from_ox(q[1]), from_ox(q[2]))
+                for q in store.quads_for_pattern(to_ox(subject), None, None, None)
+            }
         else:
             graph: Graph = self.graph_or_store
             return graph.predicate_objects(subject, **kwargs)
-    
-    def value(self, subject: URIRef|BNode|Literal, predicate: URIRef, default=None, **kwargs):
+
+    def value(
+        self,
+        subject: URIRef | BNode | Literal,
+        predicate: URIRef,
+        default=None,
+        **kwargs,
+    ):
+        """Return one matching object, or the supplied default when none exists."""
         if self.is_oxigraph:
             store: OxiStore = self.graph_or_store
-            for q in store.quads_for_pattern(to_ox(subject), to_ox(predicate), None, None):
+            for q in store.quads_for_pattern(
+                to_ox(subject), to_ox(predicate), None, None
+            ):
                 return from_ox(q[2])
             return default
         else:
             graph: Graph = self.graph_or_store
             return graph.value(subject, predicate, default=default, **kwargs)
-    
-    
-    def bnode_to_dict(self, bn: BNode, prop_contexts: dict|None=None, recurse: int = 0) -> dict:
+
+    def bnode_to_dict(
+        self, bn: BNode, prop_contexts: dict | None = None, recurse: int = 0
+    ) -> dict:
+        """Expand a blank node into properties, limiting nested expansion to eight levels.
+
+        Update prop_contexts with namespace prefixes when supplied.
+        """
         obs_dict = {}
         for pred, obj in self.predicate_objects(bn):
             prefix_pair, name = make_json_key_from_iri(pred, self.namespace_manager)
             if prop_contexts is not None and prefix_pair is not None:
                 use_prefix = True
                 prefix_ns, prefix_name = prefix_pair
-                if prefix_name in prop_contexts:
-                    if prefix_ns != prop_contexts[prefix_name]:
-                        # conflicting prefix with one thats already in there
-                        use_prefix = False
+                if (
+                    prefix_name in prop_contexts
+                    and prefix_ns != prop_contexts[prefix_name]
+                ):
+                    # conflicting prefix with one thats already in there
+                    use_prefix = False
                 if use_prefix:
                     prop_contexts[prefix_name] = prefix_ns
                     name = f"{prefix_name}:{name}"
@@ -130,10 +196,10 @@ class SourceGraph():
             else:
                 obs_dict[name] = make_json_representation_of_obj(self, obj)
         return obs_dict
-    
 
 
 def get_geosparql_validator() -> Graph:
+    """Load bundled GeoSPARQL SHACL shapes, fetching upstream shapes if absent."""
     try:
         return Graph().parse(Path(__file__).parent / "geosparql-validator.ttl")
     except FileNotFoundError:
@@ -144,12 +210,12 @@ def get_geosparql_validator() -> Graph:
 
 def make_json_key_from_iri(
     iri: URIRef, ns: NamespaceManager
-) -> tuple[Optional[tuple[str, str]], str]:
-    """
-    Returns either a tuple of ((namespace, prefix), local_name)
-    or (None, full_uri_str)
-    :param iri:
-    :return:
+) -> tuple[tuple[str, str] | None, str]:
+    """Split an IRI into namespace bindings and a JSON property name.
+
+    Resolve the part after the last question mark using ns. Return
+    ((namespace, prefix), local_name), or (None, unresolved_name) when
+    namespace resolution raises KeyError.
     """
     id_ = str(iri).split("?")[-1]
     try:
@@ -162,8 +228,14 @@ def make_json_key_from_iri(
     return None, name
 
 
-def make_json_representation_of_obj(g: SourceGraph, obj: Union[Literal, URIRef], flatten: bool = False)\
-        -> Union[Mapping[Any, Any], list[Any], str, int, float]:
+def make_json_representation_of_obj(
+    g: SourceGraph, obj: Literal | URIRef, flatten: bool = False
+) -> Mapping[Any, Any] | list[Any] | str | int | float:
+    """Convert an RDF term to a JSON property value.
+
+    Preserve custom literal datatypes as mappings, or append a datatype label
+    when flatten is true. Date and time literals use ISO representations.
+    """
     if isinstance(obj, Literal):
         # Some literals cannot be represented as JSON, so we return a string
         if (
@@ -176,7 +248,7 @@ def make_json_representation_of_obj(g: SourceGraph, obj: Union[Literal, URIRef],
         elif obj.datatype in (XSD.date, XSD.dateTime, XSD.time):
             try:
                 return obj.value.isoformat()
-            except Exception:
+            except (AttributeError, TypeError, ValueError):
                 return str(obj)
         elif obj.value is not None:
             return obj.value  # This can be a number, decimal, true, false, etc
@@ -187,26 +259,31 @@ def make_json_representation_of_obj(g: SourceGraph, obj: Union[Literal, URIRef],
                     dt_label = _get_annotation_label(g, obj.datatype)
                     if dt_label is None:
                         dt_label = str(obj.datatype).rsplit("/", 1)[-1]
-                    return f"{str(obj)} ({dt_label})"
+                    return f"{obj!s} ({dt_label})"
                 else:
                     return {"datatype": str(obj.datatype), "value": str(obj)}
             else:
                 return str(obj)
     return str(obj)
 
+
 def parse_geometry(
     geom: Literal,
-) -> Union[
-    GeometryCollection,
-    MultiPolygon,
-    Polygon,
-    MultiLineString,
-    LineString,
-    MultiPoint,
-    Point,
-]:
+) -> (
+    GeometryCollection
+    | MultiPolygon
+    | Polygon
+    | MultiLineString
+    | LineString
+    | MultiPoint
+    | Point
+):
     # parse the GeoSPARQL geometry literal based on type
     # TODO: support all other GeoSPARQL 1.1 datatypes other than DGGS - GML, KML
+    """Parse a GeoSPARQL WKT or GeoJSON literal into a GeoJSON geometry.
+
+    Raise NotImplementedError for GML or KML, and ValueError for other datatypes.
+    """
     if geom.datatype == GEO.wktLiteral:
         return GeoJSON.to_instance(wkt.loads(geom))
     elif geom.datatype == GEO.geoJSONLiteral:
@@ -224,6 +301,10 @@ def parse_geometry(
 
 
 def _extract_geoms(g: SourceGraph, pred, obj, recurse=0, with_coords=False) -> list:
+    """Collect serialized geometries, following hasGeometry links up to three levels.
+
+    When with_coords is true, pair each geometry with its source literal.
+    """
     geoms = []
     coords = g.value(obj, GEO.asWKT)
     if coords:
@@ -243,26 +324,40 @@ def _extract_geoms(g: SourceGraph, pred, obj, recurse=0, with_coords=False) -> l
         if recurse < 3:
             if hasGeometrys := list(g.objects(obj, GEO_hasGeometry)):
                 for inner_geom in hasGeometrys:
-                    geoms.extend(_extract_geoms(g, GEO_hasGeometry, inner_geom, recurse=recurse+1, with_coords=with_coords))
+                    geoms.extend(
+                        _extract_geoms(
+                            g,
+                            GEO_hasGeometry,
+                            inner_geom,
+                            recurse=recurse + 1,
+                            with_coords=with_coords,
+                        )
+                    )
             else:
                 # TODO handle unsupported GeosPARQL geometry serialization formats
                 pass
     return geoms
 
+
 def geosparql_wkt_to_ewkt(wktstr: str):
+    """Replace a leading GeoSPARQL CRS IRI with an EWKT SRID declaration.
+
+    Return unprefixed WKT unchanged, or an error message for a missing closing IRI bracket.
+    """
     if wktstr.startswith("<"):
         end_part_index = wktstr.find(">", 1, 101)
         if end_part_index > 0:
             crs_iri = wktstr[1:end_part_index]
             srid: str = wkt._iri_to_srid(crs_iri)
-            return f"SRID={srid};"+wktstr[end_part_index+1:]
+            return f"SRID={srid};" + wktstr[end_part_index + 1 :]
         else:
             return "Cannot convert GeoSPARQL WKT to OGC eWKT."
     else:
         return wktstr
-        
 
-def _extract_additional_property(g: SourceGraph, pred, obj) -> tuple[Union[str, URIRef], Any]:
+
+def _extract_additional_property(g: SourceGraph, pred, obj) -> tuple[str | URIRef, Any]:
+    """Read a schema.org additional property name and value, with error fallbacks."""
     key_name = None
     value = None
     property_ids = list(g.objects(obj, SCHEMA.propertyID))
@@ -286,7 +381,12 @@ def _extract_additional_property(g: SourceGraph, pred, obj) -> tuple[Union[str, 
     return key_name, value
 
 
-def _extract_schema_collection(g: SourceGraph, collection: URIRef | BNode, prop_contexts: dict, suppress_members:bool = True) -> dict:
+def _extract_schema_collection(
+    g: SourceGraph,
+    collection: URIRef | BNode,
+    prop_contexts: dict,
+    suppress_members: bool = True,
+) -> dict:
     """
     suppress_members: If True, don't include the members of the collection, just the other properties.
                       This is for when we don't want hundreds of duplicated members in every tree.
@@ -302,7 +402,7 @@ def _extract_schema_collection(g: SourceGraph, collection: URIRef | BNode, prop_
     json_key_name_cache = {}
     for pred, obj in g.predicate_objects(collection):
         if pred == PrezLabel or pred == PrezValue:
-            continue # We don't need these special prez-specific properties in the machine-readable JSON
+            continue  # We don't need these special prez-specific properties in the machine-readable JSON
         else:
             name: str
             if (cache_lookup := json_key_name_cache.get(pred, None)) is not None:
@@ -312,10 +412,12 @@ def _extract_schema_collection(g: SourceGraph, collection: URIRef | BNode, prop_
                 if prefix_pair is not None:
                     use_prefix = True
                     prefix_ns, prefix_name = prefix_pair
-                    if prefix_name in prop_contexts:
-                        if prefix_ns != prop_contexts[prefix_name]:
-                            # conflicting prefix with one that's already in there
-                            use_prefix = False
+                    if (
+                        prefix_name in prop_contexts
+                        and prefix_ns != prop_contexts[prefix_name]
+                    ):
+                        # conflicting prefix with one that's already in there
+                        use_prefix = False
                     if use_prefix:
                         prop_contexts[prefix_name] = prefix_ns
                         name = f"{prefix_name}:{name}"
@@ -341,7 +443,9 @@ def _extract_schema_collection(g: SourceGraph, collection: URIRef | BNode, prop_
     return coll_dict
 
 
-def _extract_observation(g: SourceGraph, obs: URIRef | BNode, prop_contexts: dict) -> dict:
+def _extract_observation(
+    g: SourceGraph, obs: URIRef | BNode, prop_contexts: dict
+) -> dict:
     """This function also works for ObservationCollections and Samplings and SamplingCollections"""
     if isinstance(obs, URIRef):
         obs_dict: dict[str, Any] = {"rdf:subject": str(obs)}
@@ -354,7 +458,7 @@ def _extract_observation(g: SourceGraph, obs: URIRef | BNode, prop_contexts: dic
     json_key_name_cache = {}
     for pred, obj in g.predicate_objects(obs):
         if pred == PrezLabel or pred == PrezValue:
-            continue # We don't need these special prez-specific properties in the JSON
+            continue  # We don't need these special prez-specific properties in the JSON
         else:
             if (cache_lookup := json_key_name_cache.get(pred, None)) is not None:
                 name = cache_lookup
@@ -363,10 +467,12 @@ def _extract_observation(g: SourceGraph, obs: URIRef | BNode, prop_contexts: dic
                 if prefix_pair is not None:
                     use_prefix = True
                     prefix_ns, prefix_name = prefix_pair
-                    if prefix_name in prop_contexts:
-                        if prefix_ns != prop_contexts[prefix_name]:
-                            # conflicting prefix with one that's already in there
-                            use_prefix = False
+                    if (
+                        prefix_name in prop_contexts
+                        and prefix_ns != prop_contexts[prefix_name]
+                    ):
+                        # conflicting prefix with one that's already in there
+                        use_prefix = False
                     if use_prefix:
                         prop_contexts[prefix_name] = prefix_ns
                         name = f"{prefix_name}:{name}"
@@ -388,9 +494,11 @@ def _extract_observation(g: SourceGraph, obs: URIRef | BNode, prop_contexts: dic
         obs_dict[has_member_name] = members
     return obs_dict
 
+
 def _extract_obs_result(
     g: SourceGraph, attr: URIRef | BNode, prop_contexts: dict
 ) -> dict | URIRef:
+    """Expand an observation result, using Prez annotations as value and label fallbacks."""
     pred_ob_list = list(g.predicate_objects(attr))
     if isinstance(attr, URIRef):
         if len(pred_ob_list) == 0:
@@ -405,10 +513,9 @@ def _extract_obs_result(
         if prefix_pair is not None:
             use_prefix = True
             prefix_ns, prefix_name = prefix_pair
-            if prefix_name in prop_contexts:
-                if prefix_ns != prop_contexts[prefix_name]:
-                    # conflicting prefix with one that's already in there
-                    use_prefix = False
+            if prefix_name in prop_contexts and prefix_ns != prop_contexts[prefix_name]:
+                # conflicting prefix with one that's already in there
+                use_prefix = False
             if use_prefix:
                 prop_contexts[prefix_name] = prefix_ns
                 name = f"{prefix_name}:{name}"
@@ -426,9 +533,11 @@ def _extract_obs_result(
         obs_dict["rdfs:label"] = fallback_label
     return obs_dict
 
+
 def _extract_attribute(
     g: SourceGraph, attr: URIRef | BNode, prop_contexts: dict
 ) -> dict | URIRef:
+    """Expand an attribute and its TERN value, recording namespace prefixes."""
     pred_ob_list = list(g.predicate_objects(attr))
     if isinstance(attr, URIRef):
         if len(pred_ob_list) == 0:
@@ -442,10 +551,9 @@ def _extract_attribute(
         if prefix_pair is not None:
             use_prefix = True
             prefix_ns, prefix_name = prefix_pair
-            if prefix_name in prop_contexts:
-                if prefix_ns != prop_contexts[prefix_name]:
-                    # conflicting prefix with one that's already in there
-                    use_prefix = False
+            if prefix_name in prop_contexts and prefix_ns != prop_contexts[prefix_name]:
+                # conflicting prefix with one that's already in there
+                use_prefix = False
             if use_prefix:
                 prop_contexts[prefix_name] = prefix_ns
                 name = f"{prefix_name}:{name}"
@@ -457,9 +565,11 @@ def _extract_attribute(
             obs_dict[name] = make_json_representation_of_obj(g, obj)
     return obs_dict
 
+
 def _extract_attribute_value(
     g: SourceGraph, attr: URIRef | BNode, prop_contexts: dict
 ) -> dict | URIRef:
+    """Expand an attribute value, using Prez annotations as RDF value and label fallbacks."""
     pred_ob_list = list(g.predicate_objects(attr))
     if isinstance(attr, URIRef):
         if len(pred_ob_list) == 0:
@@ -474,10 +584,9 @@ def _extract_attribute_value(
         if prefix_pair is not None:
             use_prefix = True
             prefix_ns, prefix_name = prefix_pair
-            if prefix_name in prop_contexts:
-                if prefix_ns != prop_contexts[prefix_name]:
-                    # conflicting prefix with one that's already in there
-                    use_prefix = False
+            if prefix_name in prop_contexts and prefix_ns != prop_contexts[prefix_name]:
+                # conflicting prefix with one that's already in there
+                use_prefix = False
             if use_prefix:
                 prop_contexts[prefix_name] = prefix_ns
                 name = f"{prefix_name}:{name}"
@@ -495,7 +604,12 @@ def _extract_attribute_value(
         obs_dict["rdfs:label"] = fallback_label
     return obs_dict
 
-def _get_annotation_label(g: SourceGraph, labelled_node: Union[URIRef,BNode]) -> Union[str, None]:
+
+def _get_annotation_label(g: SourceGraph, labelled_node: URIRef | BNode) -> str | None:
+    """Return a Prez label, SKOS preferred label, DCTERMS title, or RDFS label.
+
+    Use that priority order, returning None when no label is available.
+    """
     prez_labels = list(g.objects(labelled_node, PREZ.label))
     use_label = None
 
@@ -515,9 +629,9 @@ def _get_annotation_label(g: SourceGraph, labelled_node: Union[URIRef,BNode]) ->
             use_label = str(rdfs_labels[0])
     return use_label
 
-def _hoist_attribute(
-    g: Graph, attr: URIRef | BNode
-) -> dict[str, Any]:
+
+def _hoist_attribute(g: Graph, attr: URIRef | BNode) -> dict[str, Any]:
+    """Flatten a TERN attribute into a label/value mapping with identifier fallbacks."""
     annotation_label = _get_annotation_label(g, attr)
     attrib_links = list(g.objects(attr, TERN.attribute))
     if len(attrib_links) > 0:
@@ -538,7 +652,7 @@ def _hoist_attribute(
                 elif len(attrib_parts) == 2:
                     use_label = attrib_parts[-1]
                 else:
-                    use_label = attrib_parts[-2]+":"+attrib_parts[-1]
+                    use_label = attrib_parts[-2] + ":" + attrib_parts[-1]
     else:
         use_label = annotation_label
 
@@ -557,7 +671,7 @@ def _hoist_attribute(
             if attrib_links:
                 use_label = str(attrib_links[0]).rsplit("/", 1)[-1]
             else:
-                use_label = "attribute_"+str(attr).rsplit(":", 1)[-1]
+                use_label = "attribute_" + str(attr).rsplit(":", 1)[-1]
     use_value_node = None
     fallback_value = None
     prez_values = list(g.objects(attr, PREZ.value))
@@ -578,7 +692,7 @@ def _hoist_attribute(
                 if isinstance(tern_value, URIRef):
                     fallback_value = str(tern_value).rsplit("/", 1)[-1]
                 else:
-                    fallback_value = "value_"+str(tern_value).rsplit(":", 1)[-1]
+                    fallback_value = "value_" + str(tern_value).rsplit(":", 1)[-1]
     use_value = None
     if use_value_node is not None:
         if isinstance(use_value_node, (URIRef, BNode)):
@@ -597,19 +711,30 @@ def _hoist_attribute(
             use_value = "error: Could not find a value for attribute"
     return {use_label: use_value}
 
-def _get_procedure_from_activity(g, activity, procedure_objs: Optional[list[URIRef|BNode]] = None) -> tuple[Optional[URIRef|BNode],Optional[str]]:
-    procedure_string: Optional[str] = None
-    procedure_uri: Optional[URIRef|BNode] = None
+
+def _get_procedure_from_activity(
+    g, activity, procedure_objs: list[URIRef | BNode] | None = None
+) -> tuple[URIRef | BNode | None, str | None]:
+    """Resolve an activity procedure to its method node and display label.
+
+    Use procedure_objs instead of querying usedProcedure when supplied.
+    """
+    procedure_string: str | None = None
+    procedure_uri: URIRef | BNode | None = None
     if procedure_objs is not None:
         used_procedures = procedure_objs
     else:
         used_procedures = list(g.objects(activity, SOSA.usedProcedure))
     if used_procedures:
         for used_procedure in used_procedures:
-            if procedure_method_types := list(g.objects(used_procedure, TERN.methodType)):
+            if procedure_method_types := list(
+                g.objects(used_procedure, TERN.methodType)
+            ):
                 procedure_uri = procedure_method_types[0]
                 break
-            elif procedure_has_methods := list(g.objects(used_procedure, TERN.hasMethod)):
+            elif procedure_has_methods := list(
+                g.objects(used_procedure, TERN.hasMethod)
+            ):
                 procedure_uri = procedure_has_methods[0]
                 break
             else:
@@ -617,7 +742,9 @@ def _get_procedure_from_activity(g, activity, procedure_objs: Optional[list[URIR
                 break
         if procedure_uri is not None:
             if isinstance(procedure_uri, (URIRef, BNode)):
-                if (check_procedure_label := _get_annotation_label(g, procedure_uri)) is not None:
+                if (
+                    check_procedure_label := _get_annotation_label(g, procedure_uri)
+                ) is not None:
                     procedure_string = check_procedure_label
                 else:
                     procedure_string = str(procedure_uri)
@@ -625,17 +752,23 @@ def _get_procedure_from_activity(g, activity, procedure_objs: Optional[list[URIR
                 procedure_string = str(procedure_uri)
     return procedure_uri, procedure_string
 
+
 @lru_cache(maxsize=128)
-def _get_flattened_observation_collection_properties(g, observation_collection) -> dict[str, Any]:
-    time_string: Optional[str] = None
+def _get_flattened_observation_collection_properties(
+    g, observation_collection
+) -> dict[str, Any]:
+    """Collect shared time, procedure, and attributes for an observation collection."""
+    time_string: str | None = None
     for tp in observation_temporal_predicates:
         if temporal_matches := list(g.objects(observation_collection, tp)):
             time_string = temporal_to_string(g, temporal_matches[0])
             break
 
-    procedure_string: Optional[str]
-    procedure_uri: Optional[URIRef|BNode]
-    procedure_uri, procedure_string = _get_procedure_from_activity(g, observation_collection)
+    procedure_string: str | None
+    procedure_uri: URIRef | BNode | None
+    procedure_uri, procedure_string = _get_procedure_from_activity(
+        g, observation_collection
+    )
     flattened_attributes = {}
     if has_attributes := list(g.objects(observation_collection, TERN.hasAttribute)):
         for has_attribute in has_attributes:
@@ -655,11 +788,17 @@ def _get_flattened_observation_collection_properties(g, observation_collection) 
 # Set this to True, to allow 'time' and 'procedure' flattened properties from the
 # obsevation collection to be applied to the Observation, if they are different.
 # If they are the same, they are still ignored.
-ALLOW_SECOND_ATTRIBUTES=False
+ALLOW_SECOND_ATTRIBUTES = False
 OBSERVATION_FLATTEN_EXCLUDE_TYPES = [SOSA.Sampling, TERN.Sampling]
+
+
 def _hoist_and_flatten_observation(
     g: Graph, observation: URIRef | BNode, feature_properties: dict[str, list[Any]]
 ) -> dict[str, Any]:
+    """Flatten an observation and inherited collection metadata into display properties.
+
+    Return child references for collections and an empty mapping for excluded sampling types.
+    """
     if known_types := list(g.objects(observation, RDFType)):
         for kt in known_types:
             if kt in OBSERVATION_FLATTEN_EXCLUDE_TYPES:
@@ -668,13 +807,14 @@ def _hoist_and_flatten_observation(
     if has_children := list(g.objects(observation, SOSA.hasMember)):
         # This is an ObservationCollection, skip it, because observation_colltion properties are collected by each member
         return {"children": has_children}
-    
-    flattened_collection_props: dict[URIRef|BNode, dict] = {}
+
+    flattened_collection_props: dict[URIRef | BNode, dict] = {}
     if in_collections := list(g.subjects(SOSA.hasMember, observation)):
         for in_col in in_collections:
-            flattened_collection_props[in_col] = _get_flattened_observation_collection_properties(g, in_col)
+            flattened_collection_props[in_col] = (
+                _get_flattened_observation_collection_properties(g, in_col)
+            )
 
-    
     degraded_label = False
     annotation_label = _get_annotation_label(g, observation)
     if observed_properties := list(g.objects(observation, SOSA.observedProperty)):
@@ -682,7 +822,9 @@ def _hoist_and_flatten_observation(
         if property_labels := list(g.objects(the_observed_property, PREZ.label)):
             use_label = str(property_labels[0])
         else:
-            if property_pref_labels := list(g.objects(the_observed_property, SKOS.prefLabel)):
+            if property_pref_labels := list(
+                g.objects(the_observed_property, SKOS.prefLabel)
+            ):
                 use_label = str(property_pref_labels[0])
             elif annotation_label is not None:
                 use_label = annotation_label
@@ -693,7 +835,9 @@ def _hoist_and_flatten_observation(
                 elif len(observed_property_parts) == 2:
                     use_label = observed_property_parts[-1]
                 else:
-                    use_label = observed_property_parts[-2]+":"+observed_property_parts[-1]
+                    use_label = (
+                        observed_property_parts[-2] + ":" + observed_property_parts[-1]
+                    )
     else:
         use_label = annotation_label
 
@@ -713,33 +857,35 @@ def _hoist_and_flatten_observation(
             if observed_properties:
                 use_label = str(observed_properties[0]).rsplit("/", 1)[-1]
             else:
-                use_label = "observation_"+str(observation).rsplit(":", 1)[-1]
+                use_label = "observation_" + str(observation).rsplit(":", 1)[-1]
     use_value_node = None
     fallback_value = None
     if prez_values := list(g.objects(observation, PREZ.value)):
         use_value_node = prez_values[0]
-    if use_value_node is None:
-        if simple_values := list(g.objects(observation, SOSA.hasSimpleResult)):
-            use_value_node = simple_values[0]
-    if use_value_node is None:
-        if result_links := list(g.objects(observation, SOSA.hasResult)):
-            sosa_result = result_links[0]
-            if sosa_result_rdfs_labels := list(g.objects(sosa_result, RDFS.label)):
-                fallback_value = str(sosa_result_rdfs_labels[0])
-            else:
-                if sosa_result_rdf_values := list(g.objects(sosa_result, RDF.value)):
-                    if isinstance(sosa_result_rdf_values[0], (URIRef, BNode)):
-                        use_value_node = sosa_result_rdf_values[0]
-                    else:
-                        fallback_value = str(sosa_result_rdf_values[0])
+    if use_value_node is None and (
+        simple_values := list(g.objects(observation, SOSA.hasSimpleResult))
+    ):
+        use_value_node = simple_values[0]
+    if use_value_node is None and (
+        result_links := list(g.objects(observation, SOSA.hasResult))
+    ):
+        sosa_result = result_links[0]
+        if sosa_result_rdfs_labels := list(g.objects(sosa_result, RDFS.label)):
+            fallback_value = str(sosa_result_rdfs_labels[0])
+        else:
+            if sosa_result_rdf_values := list(g.objects(sosa_result, RDF.value)):
+                if isinstance(sosa_result_rdf_values[0], (URIRef, BNode)):
+                    use_value_node = sosa_result_rdf_values[0]
                 else:
-                    if degraded_label:
-                        # label is bad, and also value is bad. Just give up on this one.
-                        return {}
-                    if isinstance(sosa_result, URIRef):
-                        fallback_value = str(sosa_result).rsplit("/", 1)[-1]
-                    else:
-                        fallback_value = "result_"+str(sosa_result).rsplit(":", 1)[-1]
+                    fallback_value = str(sosa_result_rdf_values[0])
+            else:
+                if degraded_label:
+                    # label is bad, and also value is bad. Just give up on this one.
+                    return {}
+                if isinstance(sosa_result, URIRef):
+                    fallback_value = str(sosa_result).rsplit("/", 1)[-1]
+                else:
+                    fallback_value = "result_" + str(sosa_result).rsplit(":", 1)[-1]
     use_value = None
     if use_value_node is not None:
         if isinstance(use_value_node, (URIRef, BNode)):
@@ -758,7 +904,7 @@ def _hoist_and_flatten_observation(
             if degraded_label:
                 # label is bad, and also value is bad. Just give up on this one.
                 return {}
-            use_value = "result_"+str(observation)
+            use_value = "result_" + str(observation)
     this_observation_flattened_dict = {use_label: use_value}
 
     flattened_attributes = {}
@@ -766,11 +912,11 @@ def _hoist_and_flatten_observation(
         for has_attribute in has_attributes:
             a_flat = _hoist_attribute(g, has_attribute)
             flattened_attributes[has_attribute] = a_flat
-    
+
     feature_datetimes: list[str] = feature_properties.get("datetime", [])
     feature_procedures: list[Any] = feature_properties.get("procedure", [])
 
-    time_string: Optional[str] = None
+    time_string: str | None = None
     for tp in observation_temporal_predicates:
         if temporal_matches := list(g.objects(observation, tp)):
             temporal_match = temporal_matches[0]
@@ -780,17 +926,23 @@ def _hoist_and_flatten_observation(
                     time_string = _converted_time_string
                     break
 
-    procedure_string: Optional[str] = None
-    procedure_uri: Optional[URIRef|BNode] = None 
+    procedure_string: str | None = None
+    procedure_uri: URIRef | BNode | None = None
     if used_procedures := list(g.objects(observation, SOSA.usedProcedure)):
-        _obs_procedure_uri, _obs_procedure_string = _get_procedure_from_activity(g, observation, used_procedures)
-        if _obs_procedure_uri not in feature_procedures and _obs_procedure_string not in feature_procedures:
+        _obs_procedure_uri, _obs_procedure_string = _get_procedure_from_activity(
+            g, observation, used_procedures
+        )
+        if (
+            _obs_procedure_uri not in feature_procedures
+            and _obs_procedure_string not in feature_procedures
+        ):
             procedure_string = _obs_procedure_string
             procedure_uri = _obs_procedure_uri
-        
 
     if flattened_collection_props:
-        for i, (coll_uri, coll_flat) in enumerate(sorted(flattened_collection_props.items())):
+        for i, (coll_uri, coll_flat) in enumerate(
+            sorted(flattened_collection_props.items())
+        ):
             if (coll_time_string := coll_flat.get("time", None)) is not None:
                 if coll_time_string in feature_datetimes:
                     continue
@@ -800,47 +952,61 @@ def _hoist_and_flatten_observation(
                     # same, don't duplicate it
                     pass
                 elif ALLOW_SECOND_ATTRIBUTES:
-                    this_observation_flattened_dict[f"{use_label} ({str(i+1)}) (datetime)"] = time_string
+                    this_observation_flattened_dict[
+                        f"{use_label} ({i + 1!s}) (datetime)"
+                    ] = time_string
             if (coll_procedure_pair := coll_flat.get("procedure", None)) is not None:
                 coll_proc_uri, coll_proc_string = coll_procedure_pair
-                if coll_proc_uri in feature_procedures or coll_proc_string in feature_procedures:
+                if (
+                    coll_proc_uri in feature_procedures
+                    or coll_proc_string in feature_procedures
+                ):
                     continue
                 elif procedure_string is None and procedure_uri is None:
                     procedure_string = coll_proc_string
                     procedure_uri = coll_proc_uri
-                elif ALLOW_SECOND_ATTRIBUTES and (procedure_uri == coll_proc_uri or procedure_string == coll_proc_string):
+                elif ALLOW_SECOND_ATTRIBUTES and (
+                    procedure_uri == coll_proc_uri
+                    or procedure_string == coll_proc_string
+                ):
                     # same, pass
                     pass
                 elif ALLOW_SECOND_ATTRIBUTES:
-                    this_observation_flattened_dict[f"{use_label} ({str(i+1)}) (procedure)"] = coll_proc_string
+                    this_observation_flattened_dict[
+                        f"{use_label} ({i + 1!s}) (procedure)"
+                    ] = coll_proc_string
             if (coll_attrs_pairs := coll_flat.get("attributes", None)) is not None:
-                for (coll_attr_uri, flattened_coll_attr_kv) in coll_attrs_pairs.items():
+                for coll_attr_uri, flattened_coll_attr_kv in coll_attrs_pairs.items():
                     if coll_attr_uri not in flattened_attributes:
                         flattened_attributes[coll_attr_uri] = flattened_coll_attr_kv
                     elif ALLOW_SECOND_ATTRIBUTES:
                         for f_attr_k, v in flattened_coll_attr_kv.items():
-                            this_observation_flattened_dict[f"{use_label} ({str(i+1)}) ({f_attr_k})"] = v
+                            this_observation_flattened_dict[
+                                f"{use_label} ({i + 1!s}) ({f_attr_k})"
+                            ] = v
 
     if time_string is not None:
         this_observation_flattened_dict[f"{use_label} (datetime)"] = time_string
     if procedure_uri and procedure_string:
         this_observation_flattened_dict[f"{use_label} (procedure)"] = procedure_string
     if flattened_attributes:
-        for attr_uri, flattened_attr_kv in flattened_attributes.items():
+        for flattened_attr_kv in flattened_attributes.values():
             for f_attr_k, v in flattened_attr_kv.items():
                 this_observation_flattened_dict[f"{use_label} ({f_attr_k})"] = v
     return this_observation_flattened_dict
 
+
 @lru_cache(maxsize=128)
 def _get_flattened_schema_collection_properties(g, collection) -> dict[str, Any]:
-    time_string: Optional[str] = None
+    """Collect a schema.org collection name, time, procedure, and flattened attributes."""
+    time_string: str | None = None
     for tp in observation_temporal_predicates:
         if temporal_matches := list(g.objects(collection, tp)):
             time_string = temporal_to_string(g, temporal_matches[0])
             break
 
-    procedure_string: Optional[str]
-    procedure_uri: Optional[URIRef|BNode]
+    procedure_string: str | None
+    procedure_uri: URIRef | BNode | None
     procedure_uri, procedure_string = _get_procedure_from_activity(g, collection)
     flattened_attributes = {}
     if has_attributes := list(g.objects(collection, TERN.hasAttribute)):
@@ -861,17 +1027,22 @@ def _get_flattened_schema_collection_properties(g, collection) -> dict[str, Any]
         ret["attributes"] = flattened_attributes
     return ret
 
+
 def get_features_collections(
-    g: SourceGraph, fc_uri: Optional[URIRef] = None,
-    iri2id: Optional[Callable[[URIRef], str]] = None
+    g: SourceGraph,
+    fc_uri: URIRef | None = None,
+    iri2id: Callable[[URIRef], str] | None = None,
 ) -> list[tuple[URIRef, FeatureCollection]]:
+    """Build machine-oriented collection metadata paired with each source IRI.
+
+    Filter by fc_uri when supplied; feature lists are populated separately.
+    """
     fc_finder = g.subjects(RDFType, GEO.FeatureCollection)
     fcs = []
     for f in fc_finder:
-        if fc_uri is not None:
-            # Filter on a given known FeatureCollection URI
-            if fc_uri != f:
-                continue
+        # Filter on a given known FeatureCollection URI
+        if fc_uri is not None and fc_uri != f:
+            continue
         props = {}
         extras = {}
         prop_contexts = {}
@@ -938,20 +1109,24 @@ def get_features_collections(
         fcs.append((f, FeatureCollection([], id=_id, metadata=props, **extras)))
     return fcs
 
+
 def get_features_collections_for_human(
-    g: SourceGraph, fc_uri: Optional[URIRef] = None,
-    iri2id: Optional[Callable[[URIRef], str]] = None
+    g: SourceGraph,
+    fc_uri: URIRef | None = None,
+    iri2id: Callable[[URIRef], str] | None = None,
 ) -> list[tuple[URIRef, FeatureCollection]]:
+    """Build collection metadata with display labels and flattened attributes.
+
+    Filter by fc_uri when supplied; feature lists are populated separately.
+    """
     fc_finder = g.subjects(RDFType, GEO.FeatureCollection)
     fcs = []
     for f in fc_finder:
-        if fc_uri is not None:
-            # Filter on a given known FeatureCollection URI
-            if fc_uri != f:
-                continue
+        # Filter on a given known FeatureCollection URI
+        if fc_uri is not None and fc_uri != f:
+            continue
         props = {}
         extras = {}
-        prop_contexts = {}
         anot = None
         attribute_dict = defaultdict(list)
         props_dict_lists = defaultdict(list)
@@ -980,7 +1155,7 @@ def get_features_collections_for_human(
                 continue
             elif pred in (RDFS.label, SKOS.prefLabel) and "title" not in extras:
                 extras["title"] = str(obj)
-                continue # This is a difference between semantic and human-readable labels
+                continue  # This is a difference between semantic and human-readable labels
                 # we don't want to duplicate the "title" into the properties, in human-readable mode.
             elif pred == SCHEMA.additionalProperty:
                 # This is the Schema.org version of a Key-Value pair
@@ -990,10 +1165,10 @@ def get_features_collections_for_human(
             elif pred == TERN.hasAttribute:
                 # This is the TERN version of a Key-Value pair
                 _hoisted_attribute_dict = _hoist_attribute(g, obj)
-                for (k, v) in _hoisted_attribute_dict.items():
+                for k, v in _hoisted_attribute_dict.items():
                     attribute_dict[k].append(v)
                 continue
-            prefix_pair, name = make_json_key_from_iri(pred, g.namespace_manager)
+            _prefix_pair, name = make_json_key_from_iri(pred, g.namespace_manager)
             if isinstance(obj, (URIRef, BNode)):
                 bn_has_obj_string = None
                 bn_prez_value = list(g.objects(obj, PREZ.value))
@@ -1010,19 +1185,21 @@ def get_features_collections_for_human(
                     bn_has_obj_string = str(obj)
                 props_dict_lists[name].append(bn_has_obj_string)
             else:
-                props_dict_lists[name].append(make_json_representation_of_obj(g, obj, flatten=True))
-        for (name, values) in props_dict_lists.items():
+                props_dict_lists[name].append(
+                    make_json_representation_of_obj(g, obj, flatten=True)
+                )
+        for name, values in props_dict_lists.items():
             if len(values) > 1:
                 props[name] = "; ".join(str(v) for v in values)
             else:
                 props[name] = values[0]
-        for (attr_key, attr_value) in attribute_dict.items():
+        for attr_key, attr_value in attribute_dict.items():
             if attr_key not in props:
                 if len(attr_value) > 1:
                     props[attr_key] = "; ".join(attr_value)
                 else:
                     props[attr_key] = attr_value[0]
-        for (add_key, add_value) in additional_properties_dict.items():
+        for add_key, add_value in additional_properties_dict.items():
             if add_key not in props:
                 if len(add_value) > 1:
                     props[add_key] = "; ".join(add_value)
@@ -1035,11 +1212,16 @@ def get_features_collections_for_human(
         fcs.append((f, FeatureCollection([], id=_id, metadata=props, **extras)))
     return fcs
 
+
 def get_converted_features(
     g: SourceGraph,
-    fc: Optional[URIRef] = None,
-    iri2id: Optional[Callable[[URIRef], str]] = None,
+    fc: URIRef | None = None,
+    iri2id: Callable[[URIRef], str] | None = None,
 ) -> list[Feature]:
+    """Convert geospatial features to GeoJSON with machine-oriented properties.
+
+    If fc is supplied, convert its RDFS members; otherwise find typed GeoSPARQL features.
+    """
     fs = []
     if fc is not None:
         feature_finder = g.objects(fc, RDFS.member)
@@ -1125,8 +1307,12 @@ def get_converted_features(
                     bounding_box = sp_bounding_box
                 if sp_centroid is not None and centroid is None:
                     centroid = sp_centroid
-                if sp_default_geometry is None and sp_centroid is None and sp_bounding_box is None \
-                        and len(spatial_geoms) < 1:
+                if (
+                    sp_default_geometry is None
+                    and sp_centroid is None
+                    and sp_bounding_box is None
+                    and len(spatial_geoms) < 1
+                ):
                     # no hasGeometry in the Spatial, treat this as a the geometry itself.
                     spatial_geoms.append(_extract_geoms(g, pred, obj))
                 geoms.extend(spatial_geoms)
@@ -1158,12 +1344,16 @@ def get_converted_features(
                     prop_contexts["dwc"] = str(DWC)
                     taxon_json_pairs = {}
                     for taxon_p, taxon_o in taxon_pairs.items():
-                        prefix_pair, name = make_json_key_from_iri(taxon_p, g.namespace_manager)
+                        prefix_pair, name = make_json_key_from_iri(
+                            taxon_p, g.namespace_manager
+                        )
                         if prefix_pair is not None:
                             prefix_ns, prefix_name = prefix_pair
                             prop_contexts[prefix_name] = prefix_ns
                             name = f"{prefix_name}:{name}"
-                        taxon_json_pairs[name] = make_json_representation_of_obj(g, taxon_o)
+                        taxon_json_pairs[name] = make_json_representation_of_obj(
+                            g, taxon_o
+                        )
                     props["dwc:taxon"] = taxon_json_pairs
                 continue
             elif pred == TERN.hasAttribute:
@@ -1199,7 +1389,9 @@ def get_converted_features(
             else:
                 is_part_of.add(h)
         if is_part_of or in_schema_collections:
-            prefix_pair, name = make_json_key_from_iri(SCHEMA_isPartOf, g.namespace_manager)
+            prefix_pair, name = make_json_key_from_iri(
+                SCHEMA_isPartOf, g.namespace_manager
+            )
             if prefix_pair is not None:
                 prefix_ns, prefix_name = prefix_pair
                 prop_contexts[prefix_name] = prefix_ns
@@ -1207,19 +1399,24 @@ def get_converted_features(
             if name in props:
                 name += "2"
             if is_part_of:
-                props[name] = is_part_of_list = \
-                    [make_json_representation_of_obj(g, ip) for ip in is_part_of]
+                props[name] = is_part_of_list = [
+                    make_json_representation_of_obj(g, ip) for ip in is_part_of
+                ]
             else:
                 props[name] = is_part_of_list = []
-            
+
             if in_schema_collections:
                 is_part_of_list.extend(
-                    _extract_schema_collection(g, isc, prop_contexts, suppress_members=True)
+                    _extract_schema_collection(
+                        g, isc, prop_contexts, suppress_members=True
+                    )
                     for isc in in_schema_collections
                 )
-        
+
         if len(attribute_list) > 0:
-            prefix_pair, name = make_json_key_from_iri(TERN.hasAttribute, g.namespace_manager)
+            prefix_pair, name = make_json_key_from_iri(
+                TERN.hasAttribute, g.namespace_manager
+            )
             if prefix_pair is not None:
                 prefix_ns, prefix_name = prefix_pair
                 prop_contexts[prefix_name] = prefix_ns
@@ -1250,9 +1447,13 @@ def get_converted_features(
 
 def get_converted_features_for_human(
     g: SourceGraph,
-    fc: Optional[URIRef] = None,
-    iri2id: Optional[Callable[[URIRef], str]] = None,
+    fc: URIRef | None = None,
+    iri2id: Callable[[URIRef], str] | None = None,
 ) -> list[Feature]:
+    """Convert features with display labels and flattened observation properties.
+
+    If fc is supplied, convert its RDFS members; otherwise find typed GeoSPARQL features.
+    """
     fs = []
     if fc is not None:
         feature_finder = g.objects(fc, RDFS.member)
@@ -1267,8 +1468,8 @@ def get_converted_features_for_human(
         props = {}
         extras = {}
         known_time_strings = []
-        procedure_uri: Optional[BNode|URIRef] = None
-        procedure_str: Optional[str] = None
+        procedure_uri: BNode | URIRef | None = None
+        procedure_str: str | None = None
         attribute_dict = defaultdict(list)
         observations_dict = defaultdict(list)
         additional_properties_dict = defaultdict(list)
@@ -1299,13 +1500,13 @@ def get_converted_features_for_human(
                 if "title" not in extras:
                     extras["title"] = str(obj)
                 additional_properties_dict["label"].append(str(obj))
-                continue 
+                continue
             elif pred == SCHEMA_isPartOf:
                 collection_types = list(g.objects(obj, RDFType))
                 if SCHEMA_Collection in collection_types:
                     in_schema_collections.add(obj)
                     continue
-                
+
             elif pred == GEO.hasDefaultGeometry:
                 default_geometry = _extract_geoms(g, pred, obj, with_coords=True)
                 continue
@@ -1327,21 +1528,29 @@ def get_converted_features_for_human(
                 sp_centroid = None
                 for p2, o2 in g.predicate_objects(spatial_node):
                     if p2 == GEO.hasDefaultGeometry:
-                        sp_default_geometry = _extract_geoms(g, p2, o2, with_coords=True)
+                        sp_default_geometry = _extract_geoms(
+                            g, p2, o2, with_coords=True
+                        )
                     elif p2 == GEO.hasBoundingBox:
                         sp_bounding_box = _extract_geoms(g, p2, o2, with_coords=True)
                     elif p2 == GEO.hasCentroid:
                         sp_centroid = _extract_geoms(g, p2, o2, with_coords=True)
                     elif p2 == GEO_hasGeometry:
-                        spatial_geoms.append(_extract_geoms(g, p2, o2, with_coords=True))
+                        spatial_geoms.append(
+                            _extract_geoms(g, p2, o2, with_coords=True)
+                        )
                 if sp_default_geometry is not None and default_geometry is None:
                     default_geometry = sp_default_geometry
                 if sp_bounding_box is not None and bounding_box is None:
                     bounding_box = sp_bounding_box
                 if sp_centroid is not None and centroid is None:
                     centroid = sp_centroid
-                if sp_default_geometry is None and sp_centroid is None and sp_bounding_box is None \
-                        and len(spatial_geoms) < 1:
+                if (
+                    sp_default_geometry is None
+                    and sp_centroid is None
+                    and sp_bounding_box is None
+                    and len(spatial_geoms) < 1
+                ):
                     # no hasGeometry in the Spatial, treat this as a the geometry itself.
                     spatial_geoms.append(_extract_geoms(g, pred, obj, with_coords=True))
                 geoms.extend(spatial_geoms)
@@ -1357,7 +1566,7 @@ def get_converted_features_for_human(
             elif pred == TERN.hasAttribute:
                 # This is the TERN version of a Key-Value pair
                 _hoisted_attribute_dict = _hoist_attribute(g, obj)
-                for (k, v) in _hoisted_attribute_dict.items():
+                for k, v in _hoisted_attribute_dict.items():
                     attribute_dict[k].append(v)
                 continue
             elif pred == TIME.hasTime:
@@ -1379,22 +1588,42 @@ def get_converted_features_for_human(
                 for p2, o2 in g.predicate_objects(the_taxon_node):
                     if p2 == DWC.scientificNameID and _scientific_name_id is None:
                         _scientific_name_id = str(o2)
-                    elif p2 == DWC.acceptedNameUsageID and _accepted_name_usage_id is None:
+                    elif (
+                        p2 == DWC.acceptedNameUsageID
+                        and _accepted_name_usage_id is None
+                    ):
                         _accepted_name_usage_id = str(o2)
-                    elif p2 == DWC.originalNameUsageID and _original_name_usage_id is None:
+                    elif (
+                        p2 == DWC.originalNameUsageID
+                        and _original_name_usage_id is None
+                    ):
                         _original_name_usage_id = str(o2)
                     elif p2 == DWC.parentNameUsageID and _parent_name_usage_id is None:
                         _parent_name_usage_id = str(o2)
                 if _scientific_name_id is not None:
-                    additional_properties_dict["scientificNameID"].append(_scientific_name_id)
+                    additional_properties_dict["scientificNameID"].append(
+                        _scientific_name_id
+                    )
                 if _accepted_name_usage_id is not None:
-                    additional_properties_dict["acceptedNameUsageID"].append(_accepted_name_usage_id)
-                if _original_name_usage_id is not None and _original_name_usage_id != _accepted_name_usage_id:
-                    additional_properties_dict["nameUsageID"].append(_original_name_usage_id)
-                if _parent_name_usage_id is not None and _parent_name_usage_id != _accepted_name_usage_id:
-                    additional_properties_dict["parentNameUsageID"].append(_parent_name_usage_id)
+                    additional_properties_dict["acceptedNameUsageID"].append(
+                        _accepted_name_usage_id
+                    )
+                if (
+                    _original_name_usage_id is not None
+                    and _original_name_usage_id != _accepted_name_usage_id
+                ):
+                    additional_properties_dict["nameUsageID"].append(
+                        _original_name_usage_id
+                    )
+                if (
+                    _parent_name_usage_id is not None
+                    and _parent_name_usage_id != _accepted_name_usage_id
+                ):
+                    additional_properties_dict["parentNameUsageID"].append(
+                        _parent_name_usage_id
+                    )
                 continue
-            prefix_pair, name = make_json_key_from_iri(pred, g.namespace_manager)
+            _prefix_pair, name = make_json_key_from_iri(pred, g.namespace_manager)
 
             if isinstance(obj, (URIRef, BNode)):
                 bn_has_obj_string = None
@@ -1410,16 +1639,18 @@ def get_converted_features_for_human(
                     if pred == RDFType:
                         type_name_string = str(obj)
                         if "#" in type_name_string:
-                            bn_has_obj_string = type_name_string.rsplit("#",1)[-1]
+                            bn_has_obj_string = type_name_string.rsplit("#", 1)[-1]
                         else:
-                            bn_has_obj_string = type_name_string.rsplit("/",1)[-1]
+                            bn_has_obj_string = type_name_string.rsplit("/", 1)[-1]
                     else:
                         # TODO: What do we actually use as the value of the property?
                         bn_has_obj_string = str(obj)
                 props_dict_lists[name].append(bn_has_obj_string)
             else:
-                props_dict_lists[name].append(make_json_representation_of_obj(g, obj, flatten=True))
-        for (name, values) in props_dict_lists.items():
+                props_dict_lists[name].append(
+                    make_json_representation_of_obj(g, obj, flatten=True)
+                )
+        for name, values in props_dict_lists.items():
             if len(values) > 1:
                 props[name] = "; ".join(str(v) for v in values)
             else:
@@ -1429,26 +1660,31 @@ def get_converted_features_for_human(
                 props["datetime"] = "; ".join(known_time_strings)
             else:
                 props["datetime"] = known_time_strings[0]
-        
+
         _has_part_of = set(g.subjects(SCHEMA.hasPart, f))
         for h in _has_part_of:
             h_types = list(g.objects(h, RDFType))
             if SCHEMA_Collection in h_types:
                 in_schema_collections.add(h)
 
-        feature_properties_for_observations = {"datetime": known_time_strings, "procedure": [procedure_uri, procedure_str]}
+        feature_properties_for_observations = {
+            "datetime": known_time_strings,
+            "procedure": [procedure_uri, procedure_str],
+        }
         # get observations on the feature
         associated_observations = associated_observations.union(
             set(g.subjects(SOSA.hasFeatureOfInterest, f))
         )
-        collection_hoisted_observations: dict[URIRef|BNode, dict] = defaultdict(dict)
-        hoisted_obs_have_collections: dict[URIRef|BNode, list] = defaultdict(list)
+        collection_hoisted_observations: dict[URIRef | BNode, dict] = defaultdict(dict)
+        hoisted_obs_have_collections: dict[URIRef | BNode, list] = defaultdict(list)
         all_hoisted_observations: dict = {}
         if associated_observations:
             for obs in associated_observations:
                 if obs in all_hoisted_observations:
                     continue
-                hoisted_observation_dict = _hoist_and_flatten_observation(g, obs, feature_properties_for_observations)
+                hoisted_observation_dict = _hoist_and_flatten_observation(
+                    g, obs, feature_properties_for_observations
+                )
                 if "children" in hoisted_observation_dict:
                     # This is an observation collection.
                     all_hoisted_observations[obs] = {}
@@ -1456,25 +1692,42 @@ def get_converted_features_for_human(
                         if obs_ch in all_hoisted_observations:
                             hoisted_observation_dict = all_hoisted_observations[obs_ch]
                         else:
-                            hoisted_observation_dict = _hoist_and_flatten_observation(g, obs_ch, feature_properties_for_observations)
+                            hoisted_observation_dict = _hoist_and_flatten_observation(
+                                g, obs_ch, feature_properties_for_observations
+                            )
                             all_hoisted_observations[obs_ch] = hoisted_observation_dict
-                        collection_hoisted_observations[obs][obs_ch] = hoisted_observation_dict
+                        collection_hoisted_observations[obs][obs_ch] = (
+                            hoisted_observation_dict
+                        )
                         hoisted_obs_have_collections[obs_ch].append(obs)
                 else:
                     all_hoisted_observations[obs] = hoisted_observation_dict
         # get the observations that are not part of any collections, these get added directly to the feature
-        direct_hoisted: list = [k for k in all_hoisted_observations.keys() if k not in hoisted_obs_have_collections]
+        direct_hoisted: list = [
+            k for k in all_hoisted_observations if k not in hoisted_obs_have_collections
+        ]
         direct_hoisted_keys: dict[str, Any] = defaultdict(list)
-        _ = [direct_hoisted_keys[str_key].append(k) for k in direct_hoisted for str_key in all_hoisted_observations[k].keys()]
+        _ = [
+            direct_hoisted_keys[str_key].append(k)
+            for k in direct_hoisted
+            for str_key in all_hoisted_observations[k]
+        ]
         for d in direct_hoisted:
             hoisted_observation_dict = all_hoisted_observations[d]
-            for (k, v) in hoisted_observation_dict.items():
+            for k, v in hoisted_observation_dict.items():
                 observations_dict[k].append(v)
         collection_hoisted_keys: dict[str, Any] = defaultdict(list)
-        _ = [collection_hoisted_keys[str_key].append(col_hoisted_child) for coll_hoisted_children in collection_hoisted_observations.values() for col_hoisted_child, coll_hoisted_kv in coll_hoisted_children.items() for str_key in coll_hoisted_kv.keys()]
+        _ = [
+            collection_hoisted_keys[str_key].append(col_hoisted_child)
+            for coll_hoisted_children in collection_hoisted_observations.values()
+            for col_hoisted_child, coll_hoisted_kv in coll_hoisted_children.items()
+            for str_key in coll_hoisted_kv
+        ]
         dumped_hoisted_obs = set()
         for i, coll_hoisted_k in enumerate(sorted(collection_hoisted_observations)):
-            for the_hoisted_obs, the_hoisted_obs_kv in collection_hoisted_observations[coll_hoisted_k].items():
+            for the_hoisted_obs, the_hoisted_obs_kv in collection_hoisted_observations[
+                coll_hoisted_k
+            ].items():
                 if the_hoisted_obs in dumped_hoisted_obs:
                     # Don't add same instance of KVs
                     continue
@@ -1486,18 +1739,18 @@ def get_converted_features_for_human(
                     # There are no direct keys, so all from group-1 can be ungrouped.
                     in_grouping_tag = False
                 else:
-                    for (k, v) in the_hoisted_obs_kv.items():
+                    for k, v in the_hoisted_obs_kv.items():
                         if k in direct_hoisted_keys:
                             in_grouping_tag = True
                             break
                     else:
                         in_grouping_tag = False
-                for (k, v) in the_hoisted_obs_kv.items():
+                for k, v in the_hoisted_obs_kv.items():
                     if in_grouping_tag:
                         # An observation of this same flattened key already exists
                         # But we want to deliberately _not_ combine the values.
-                        #if k not in direct_hoisted and
-                        use_obs_dict_key = f"(collection {i+1}) {k}"
+                        # if k not in direct_hoisted and
+                        use_obs_dict_key = f"(collection {i + 1}) {k}"
                     else:
                         use_obs_dict_key = k
 
@@ -1515,11 +1768,14 @@ def get_converted_features_for_human(
                     use_str = str(isc)
                 in_collection_str_list.append(use_str)
                 if (_coll_attributes := isc_dict.get("attributes", None)) is not None:
-                    for (_coll_attribute, _flat_attr) in _coll_attributes.items():
+                    for _flat_attr in _coll_attributes.values():
                         for k, v in _flat_attr.items():
                             attribute_dict[k].append(v)
-                if procedure_uri is None and procedure_str is None and \
-                    (procs := isc_dict.get("procedure", None)) is not None:
+                if (
+                    procedure_uri is None
+                    and procedure_str is None
+                    and (procs := isc_dict.get("procedure", None)) is not None
+                ):
                     procedure_uri, procedure_str = procs
                 if time_str := isc_dict.get("time", None):
                     if "datetime" not in props:
@@ -1528,8 +1784,7 @@ def get_converted_features_for_human(
                         props[f"{use_str} (datetime)"] = time_str
             props["inCollection"] = "; ".join(in_collection_str_list)
 
-
-        for (obs_key, obs_values) in observations_dict.items():
+        for obs_key, obs_values in observations_dict.items():
             if len(obs_values) == 0:
                 continue
             elif len(obs_values) > 1:
@@ -1541,7 +1796,7 @@ def get_converted_features_for_human(
                 props[obs_key] = f"{existing_val}; {obs_val_str}"
             else:
                 props[obs_key] = obs_val_str
-        for (attr_key, attr_values) in attribute_dict.items():
+        for attr_key, attr_values in attribute_dict.items():
             if len(attr_values) == 0:
                 continue
             elif len(attr_values) > 1:
@@ -1553,12 +1808,18 @@ def get_converted_features_for_human(
                 props[attr_key] = f"{existing_val}; {attr_val_str}"
             else:
                 props[attr_key] = attr_val_str
-        if "usedProcedure" not in props and "usedProcedure" not in additional_properties_dict and (procedure_str or procedure_uri):
-            additional_properties_dict["usedProcedure"] = [procedure_str] if procedure_str is not None else [procedure_uri]
+        if (
+            "usedProcedure" not in props
+            and "usedProcedure" not in additional_properties_dict
+            and (procedure_str or procedure_uri)
+        ):
+            additional_properties_dict["usedProcedure"] = (
+                [procedure_str] if procedure_str is not None else [procedure_uri]
+            )
 
         # additional_properties_dict is just like props_dict_lists, except its
         # added after observatons, and attributes, and only added if the key doesn't not already exist.
-        for (add_key, add_value) in additional_properties_dict.items():
+        for add_key, add_value in additional_properties_dict.items():
             if add_key not in props:
                 if len(add_value) > 1:
                     props[add_key] = "; ".join(add_value)
@@ -1584,25 +1845,54 @@ def get_converted_features_for_human(
 
     return fs
 
-def convert(
-    g: Graph, do_validate: bool = True, iri2id: Optional[Callable[[URIRef], str]] = None,
-    kind: str = "machine", fc_uri: Optional[URIRef] = None, collection_label: Optional[str] = None,
-    namespace_manager: Optional[NamespaceManager] = None
-) -> GeoJSON:
-    if do_validate:
 
+def convert(
+    g: Graph,
+    do_validate: bool = True,
+    iri2id: Callable[[URIRef], str] | None = None,
+    kind: str = "machine",
+    fc_uri: URIRef | None = None,
+    collection_label: str | None = None,
+    namespace_manager: NamespaceManager | None = None,
+) -> GeoJSON:
+    """Convert RDF geospatial features to GeoJSON.
+
+    Args:
+        g: RDFLib graph, or Oxigraph store when the optional integration is available.
+        do_validate: Validate RDF against GeoSPARQL SHACL shapes before conversion.
+            Must be false for an Oxigraph store.
+        iri2id: Optional callback mapping source IRIs to output identifiers.
+        kind: Use "human" for display labels and flattened observations; other
+            values use machine-oriented properties.
+        fc_uri: Restrict conversion to a specific feature collection.
+        collection_label: Title for a generated collection. Without fc_uri,
+            bypass collection discovery and include all typed features.
+        namespace_manager: Namespace bindings; required for an Oxigraph store.
+
+    Returns:
+        A FeatureCollection, or a single Feature when no collection is selected
+        and only one feature exists. Failed validation returns an empty dict.
+        If several collections match, only the first is converted.
+
+    Raises:
+        ValueError: If validation is requested for an Oxigraph store, or its
+            namespace manager is missing.
+    """
+    if do_validate:
         if use_oxigraph and isinstance(g, OxiStore):
-            raise ValueError("Cannot do pre-convert validation on an OxiStore graph. "
-                             "Please convert it to a rdflib Graph first, or disable validation.")
+            raise ValueError(
+                "Cannot do pre-convert validation on an OxiStore graph. "
+                "Please convert it to a rdflib Graph first, or disable validation."
+            )
         # validate the RDF data according to GeoSPARQL
-        conforms, results_graph, results_text = validate(
+        conforms, _results_graph, results_text = validate(
             g,
             shacl_graph=get_geosparql_validator(),
         )
         if not conforms:
             print(results_text)
             return {}
-        
+
     source_graph = SourceGraph(g, iri2id=iri2id, namespace_manager=namespace_manager)
 
     if fc_uri is None and collection_label is not None:
@@ -1616,11 +1906,15 @@ def convert(
         return FeatureCollection(features, title=collection_label)
 
     if kind == "human":
-        feature_collections = get_features_collections_for_human(source_graph, fc_uri=fc_uri, iri2id=iri2id)
+        feature_collections = get_features_collections_for_human(
+            source_graph, fc_uri=fc_uri, iri2id=iri2id
+        )
     else:
-        feature_collections = get_features_collections(source_graph, fc_uri=fc_uri, iri2id=iri2id)
+        feature_collections = get_features_collections(
+            source_graph, fc_uri=fc_uri, iri2id=iri2id
+        )
     fc = None
-    from_fc_uri: Optional[URIRef] = None
+    from_fc_uri: URIRef | None = None
     if len(feature_collections) > 1:
         # A GeoJSON doc can handle maximum of one Feature Collection
         from_fc_uri, fc = feature_collections[0]
@@ -1629,7 +1923,9 @@ def convert(
     if from_fc_uri is not None and fc is not None:
         # Get the features that belong in that FC and put them into our FeatureCollections
         if kind == "human":
-            features = get_converted_features_for_human(source_graph, from_fc_uri, iri2id=iri2id)
+            features = get_converted_features_for_human(
+                source_graph, from_fc_uri, iri2id=iri2id
+            )
         else:
             features = get_converted_features(source_graph, from_fc_uri, iri2id=iri2id)
         if len(features) > 0:
@@ -1643,25 +1939,39 @@ def convert(
             features = get_converted_features(source_graph, iri2id=iri2id)
         if (len(features) > 1) or (collection_label is not None):
             # Make a new feature collection for these Features.
-            title = collection_label if collection_label is not None else "Converted Geospatial Features"
+            title = (
+                collection_label
+                if collection_label is not None
+                else "Converted Geospatial Features"
+            )
             return FeatureCollection(features, title=title)
         elif len(features) == 1:
             # If there is only a single Feature in the whole graph, just return that Feature as GeoJSON
             return features[0]
         else:
             # No Features found
-            title = collection_label if collection_label is not None else "No Geospatial Features Found"
+            title = (
+                collection_label
+                if collection_label is not None
+                else "No Geospatial Features Found"
+            )
             return FeatureCollection([], title=title)
 
 
 def unconvert_geometry(geom: dict) -> tuple[str, str]:
     # returns a WKT and GeoJSON representation of the unconverted geometry
+    """Serialize a GeoJSON geometry as a pair of WKT and GeoJSON strings."""
     wkt_string = wkt.dumps(geom)
     geojson_string = geojson_dumps(geom)
     return wkt_string, geojson_string
 
 
 def get_unconverted_features(g: Graph, gj: GeoJSON):
+    """Add GeoJSON features, geometries, and supported descriptive properties to g.
+
+    Accept FeatureCollection, Feature, or GeometryCollection; raise
+    NotImplementedError for other types. Feature identifiers must be valid IRIs.
+    """
     type_ = gj["type"]
     if type_ == "FeatureCollection":
         features = gj["features"]
@@ -1704,6 +2014,12 @@ def get_unconverted_features(g: Graph, gj: GeoJSON):
 
 def unconvert(gj: GeoJSON) -> Graph:
     # very basic GeoJSON to RDF conversion, for testing roundtripping
+    """Build a basic GeoSPARQL graph from GeoJSON for round-trip testing.
+
+    Preserve geometry and a limited set of descriptive properties. An invalid
+    base GeoJSON object produces an empty graph; unsupported types raise
+    NotImplementedError.
+    """
     g = Graph()
     type_ = gj["type"]
     if type_ == "GeoJSON":

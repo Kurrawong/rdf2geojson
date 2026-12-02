@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "rdf2geojson"
-version = "0.9.0"
+version = "0.10.0"
 description = "A Python package that converts any RDF to GeoJSON"
 authors = ["Ashley Sommer <ashley.sommer@dcceew.gov.au>"]
 license = "BSD 3-Clause"
@@ -8,18 +8,19 @@ readme = "README.adoc"
 packages = [{include = "rdf2geojson"}]
 
 [tool.poetry.dependencies]
-python = "^3.11"
-rdflib = "^7.0.0"
-pyshacl = "^0.26.0"
+python = "^3.12"
+rdflib = "^7.6.0"
+pyshacl = "^0.40.2"
 geojson = "^3.1.0"
 pyoxigraph = { version = "<6,>=0.4.11", optional = true, allow-prereleases = true }
+oxrdflib = { version = "^0.5.0", optional = true }
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^8.3.2"
-black = "^24.8.0"
+pytest = "^9.2.0"
+black = "^26.10.1"
 
 [tool.poetry.extras]
-oxigraph = ["pyoxigraph"]
+oxigraph = ["pyoxigraph", "oxrdflib"]
 
 [build-system]
 requires = ["poetry-core"]

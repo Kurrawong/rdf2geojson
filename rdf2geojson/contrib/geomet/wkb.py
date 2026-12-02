@@ -13,10 +13,10 @@
 #  limitations under the License.
 import binascii
 import struct
-
-from .util import block_splitter, take, as_bin_str, flatten_multi_dim
-
 from itertools import chain
+
+from ._exception import InvalidGeoJSONException
+from .util import as_bin_str, block_splitter, flatten_multi_dim, take
 
 #: '\x00': The first byte of any WKB string. Indicates big endian byte
 #: ordering for the data.
@@ -248,7 +248,7 @@ def loads(string):
     `meta` object. This was an arbitrary decision made by `geomet, the
     discussion of which took place here:
     https://github.com/geomet/geomet/issues/28.
-    """  # noqa
+    """
     string = iter(string)
     # endianness = string[0:1]
     endianness = as_bin_str(take(1, string))
@@ -258,8 +258,7 @@ def loads(string):
         big_endian = False
     else:
         raise ValueError(
-            "Invalid endian byte: '0x%s'. Expected 0x00 or 0x01"
-            % binascii.hexlify(endianness.encode()).decode()
+            f"Invalid endian byte: '0x{binascii.hexlify(endianness.encode()).decode()}'. Expected 0x00 or 0x01"
         )
 
     endian_token = ">" if big_endian else "<"
@@ -273,7 +272,7 @@ def loads(string):
     srid = None
     if has_srid:
         srid_field = as_bin_str(take(4, string))
-        [srid] = struct.unpack("%si" % endian_token, srid_field)
+        [srid] = struct.unpack(f"{endian_token}i", srid_field)
 
     # data_bytes = string[5:]  # FIXME: This won't work for GeometryCollections
     data_bytes = string
@@ -291,7 +290,8 @@ def loads(string):
 
 
 def _unsupported_geom_type(geom_type):
-    raise ValueError("Unsupported geometry type '%s'" % geom_type)
+    """Raise ValueError for an unsupported geometry type."""
+    raise ValueError(f"Unsupported geometry type '{geom_type}'")
 
 
 # TODO: dont default meta to none
@@ -385,7 +385,7 @@ def _dump_linestring(obj, big_endian, meta):
         "LineString", num_dims, big_endian, meta
     )
     # append number of vertices in linestring
-    wkb_string += struct.pack("%sl" % byte_order, len(coords))
+    wkb_string += struct.pack(f"{byte_order}l", len(coords))
 
     for vertex in coords:
         wkb_string += struct.pack(byte_fmt, *vertex)
@@ -409,10 +409,10 @@ def _dump_polygon(obj, big_endian, meta):
     )
 
     # number of rings:
-    wkb_string += struct.pack("%sl" % byte_order, len(coords))
+    wkb_string += struct.pack(f"{byte_order}l", len(coords))
     for ring in coords:
         # number of verts in this ring:
-        wkb_string += struct.pack("%sl" % byte_order, len(ring))
+        wkb_string += struct.pack(f"{byte_order}l", len(ring))
         for vertex in ring:
             wkb_string += struct.pack(byte_fmt, *vertex)
 
@@ -439,7 +439,7 @@ def _dump_multipoint(obj, big_endian, meta):
     else:
         point_type = LITTLE_ENDIAN + point_type[::-1]
 
-    wkb_string += struct.pack("%sl" % byte_order, len(coords))
+    wkb_string += struct.pack(f"{byte_order}l", len(coords))
     for vertex in coords:
         # POINT type strings
         wkb_string += point_type
@@ -469,12 +469,12 @@ def _dump_multilinestring(obj, big_endian, meta):
         ls_type = LITTLE_ENDIAN + ls_type[::-1]
 
     # append the number of linestrings
-    wkb_string += struct.pack("%sl" % byte_order, len(coords))
+    wkb_string += struct.pack(f"{byte_order}l", len(coords))
 
     for linestring in coords:
         wkb_string += ls_type
         # append the number of vertices in each linestring
-        wkb_string += struct.pack("%sl" % byte_order, len(linestring))
+        wkb_string += struct.pack(f"{byte_order}l", len(linestring))
         for vertex in linestring:
             wkb_string += struct.pack(byte_fmt, *vertex)
 
@@ -502,16 +502,16 @@ def _dump_multipolygon(obj, big_endian, meta):
         poly_type = LITTLE_ENDIAN + poly_type[::-1]
 
     # apped the number of polygons
-    wkb_string += struct.pack("%sl" % byte_order, len(coords))
+    wkb_string += struct.pack(f"{byte_order}l", len(coords))
 
     for polygon in coords:
         # append polygon header
         wkb_string += poly_type
         # append the number of rings in this polygon
-        wkb_string += struct.pack("%sl" % byte_order, len(polygon))
+        wkb_string += struct.pack(f"{byte_order}l", len(polygon))
         for ring in polygon:
             # append the number of vertices in this ring
-            wkb_string += struct.pack("%sl" % byte_order, len(ring))
+            wkb_string += struct.pack(f"{byte_order}l", len(ring))
             for vertex in ring:
                 wkb_string += struct.pack(byte_fmt, *vertex)
 
@@ -520,6 +520,7 @@ def _dump_multipolygon(obj, big_endian, meta):
 
 def _dump_geometrycollection(obj, big_endian, meta):
     # TODO: handle empty collections
+    """Encode a geometry collection and its members as WKB."""
     geoms = obj["geometries"]
     # determine the dimensionality (2d, 3d, 4d) of the collection
     # by sampling the first geometry
@@ -538,11 +539,11 @@ def _dump_geometrycollection(obj, big_endian, meta):
     elif first_type in WKB_ZM.values():
         num_dims = 4
 
-    wkb_string, byte_fmt, byte_order = _header_bytefmt_byteorder(
+    wkb_string, _byte_fmt, byte_order = _header_bytefmt_byteorder(
         "GeometryCollection", num_dims, big_endian, meta
     )
     # append the number of geometries
-    wkb_string += struct.pack("%sl" % byte_order, len(geoms))
+    wkb_string += struct.pack(f"{byte_order}l", len(geoms))
 
     wkb_string += first_wkb
     for geom in rest:
@@ -572,31 +573,30 @@ def _load_point(big_endian, type_bytes, data_bytes, reverse_axes=False):
     endian_token = ">" if big_endian else "<"
 
     if type_bytes == WKB_2D["Point"]:
-        coords = struct.unpack("%sdd" % endian_token, as_bin_str(take(16, data_bytes)))
+        coords = struct.unpack(f"{endian_token}dd", as_bin_str(take(16, data_bytes)))
     elif type_bytes == WKB_Z["Point"]:
-        coords = struct.unpack("%sddd" % endian_token, as_bin_str(take(24, data_bytes)))
+        coords = struct.unpack(f"{endian_token}ddd", as_bin_str(take(24, data_bytes)))
     elif type_bytes == WKB_M["Point"]:
         # NOTE: The use of XYM types geometries is quite rare. In the interest
         # of removing ambiguity, we will treat all XYM geometries as XYZM when
         # generate the GeoJSON. A default Z value of `0.0` will be given in
         # this case.
         coords = list(
-            struct.unpack("%sddd" % endian_token, as_bin_str(take(24, data_bytes)))
+            struct.unpack(f"{endian_token}ddd", as_bin_str(take(24, data_bytes)))
         )
         coords.insert(2, 0.0)
     elif type_bytes == WKB_ZM["Point"]:
-        coords = struct.unpack(
-            "%sdddd" % endian_token, as_bin_str(take(32, data_bytes))
-        )
+        coords = struct.unpack(f"{endian_token}dddd", as_bin_str(take(32, data_bytes)))
     else:
         coords = []
         _unsupported_geom_type(type_bytes.hex())
     if reverse_axes:
         coords[0:2] = coords[1::-1]
-    return dict(type="Point", coordinates=list(coords))
+    return {"type": "Point", "coordinates": list(coords)}
 
 
 def _load_linestring(big_endian, type_bytes, data_bytes, reverse_axes=False):
+    """Decode WKB linestring coordinates using the supplied byte order and axis order."""
     endian_token = ">" if big_endian else "<"
 
     is_m = False
@@ -612,7 +612,7 @@ def _load_linestring(big_endian, type_bytes, data_bytes, reverse_axes=False):
         num_dims = 4
 
     coords = []
-    [num_verts] = struct.unpack("%sl" % endian_token, as_bin_str(take(4, data_bytes)))
+    [num_verts] = struct.unpack(f"{endian_token}l", as_bin_str(take(4, data_bytes)))
 
     while True:
         vert_wkb = as_bin_str(take(8 * num_dims, data_bytes))
@@ -627,10 +627,11 @@ def _load_linestring(big_endian, type_bytes, data_bytes, reverse_axes=False):
         if len(coords) == num_verts:
             break
 
-    return dict(type="LineString", coordinates=list(coords))
+    return {"type": "LineString", "coordinates": list(coords)}
 
 
 def _load_polygon(big_endian, type_bytes, data_bytes, reverse_axes=False):
+    """Decode WKB polygon coordinates using the supplied byte order and axis order."""
     endian_token = ">" if big_endian else "<"
     data_bytes = iter(data_bytes)
 
@@ -647,19 +648,17 @@ def _load_polygon(big_endian, type_bytes, data_bytes, reverse_axes=False):
         num_dims = 4
 
     coords = []
-    [num_rings] = struct.unpack("%sl" % endian_token, as_bin_str(take(4, data_bytes)))
+    [num_rings] = struct.unpack(f"{endian_token}l", as_bin_str(take(4, data_bytes)))
 
     while True:
         ring = []
-        [num_verts] = struct.unpack(
-            "%sl" % endian_token, as_bin_str(take(4, data_bytes))
-        )
+        [num_verts] = struct.unpack(f"{endian_token}l", as_bin_str(take(4, data_bytes)))
 
         verts_wkb = as_bin_str(take(8 * num_verts * num_dims, data_bytes))
         verts = block_splitter(verts_wkb, 8)
         verts = (b"".join(bytes([y]) for y in x) for x in verts)
         for vert_wkb in block_splitter(verts, num_dims):
-            values = [struct.unpack("%sd" % endian_token, x)[0] for x in vert_wkb]
+            values = [struct.unpack(f"{endian_token}d", x)[0] for x in vert_wkb]
             if is_m:
                 values.insert(2, 0.0)
             if reverse_axes:
@@ -669,10 +668,11 @@ def _load_polygon(big_endian, type_bytes, data_bytes, reverse_axes=False):
         if len(coords) == num_rings:
             break
 
-    return dict(type="Polygon", coordinates=coords)
+    return {"type": "Polygon", "coordinates": coords}
 
 
 def _load_multipoint(big_endian, type_bytes, data_bytes, reverse_axes=False):
+    """Decode WKB multipoint coordinates using the supplied byte order and axis order."""
     endian_token = ">" if big_endian else "<"
     data_bytes = iter(data_bytes)
 
@@ -694,13 +694,13 @@ def _load_multipoint(big_endian, type_bytes, data_bytes, reverse_axes=False):
         dim = _INT_TO_DIM_LABEL[num_dims]
 
     coords = []
-    [num_points] = struct.unpack("%sl" % endian_token, as_bin_str(take(4, data_bytes)))
+    [num_points] = struct.unpack(f"{endian_token}l", as_bin_str(take(4, data_bytes)))
 
     while True:
         point_endian = as_bin_str(take(1, data_bytes))
         point_type = as_bin_str(take(4, data_bytes))
         values = struct.unpack(
-            "%s%s" % (endian_token, "d" * num_dims),
+            "{}{}".format(endian_token, "d" * num_dims),
             as_bin_str(take(8 * num_dims, data_bytes)),
         )
         values = list(values)
@@ -719,10 +719,11 @@ def _load_multipoint(big_endian, type_bytes, data_bytes, reverse_axes=False):
         if len(coords) == num_points:
             break
 
-    return dict(type="MultiPoint", coordinates=coords)
+    return {"type": "MultiPoint", "coordinates": coords}
 
 
 def _load_multilinestring(big_endian, type_bytes, data_bytes, reverse_axes=False):
+    """Decode WKB multilinestring coordinates using the supplied byte order and axis order."""
     endian_token = ">" if big_endian else "<"
     data_bytes = iter(data_bytes)
 
@@ -743,7 +744,7 @@ def _load_multilinestring(big_endian, type_bytes, data_bytes, reverse_axes=False
     else:
         dim = _INT_TO_DIM_LABEL[num_dims]
 
-    [num_ls] = struct.unpack("%sl" % endian_token, as_bin_str(take(4, data_bytes)))
+    [num_ls] = struct.unpack(f"{endian_token}l", as_bin_str(take(4, data_bytes)))
     coords = []
 
     while True:
@@ -756,9 +757,7 @@ def _load_multilinestring(big_endian, type_bytes, data_bytes, reverse_axes=False
             assert ls_endian == LITTLE_ENDIAN
             assert ls_type[::-1] == _WKB[dim]["LineString"]
 
-        [num_verts] = struct.unpack(
-            "%sl" % endian_token, as_bin_str(take(4, data_bytes))
-        )
+        [num_verts] = struct.unpack(f"{endian_token}l", as_bin_str(take(4, data_bytes)))
         num_values = num_dims * num_verts
         values = struct.unpack(
             endian_token + "d" * num_values,
@@ -775,10 +774,11 @@ def _load_multilinestring(big_endian, type_bytes, data_bytes, reverse_axes=False
         if len(coords) == num_ls:
             break
 
-    return dict(type="MultiLineString", coordinates=coords)
+    return {"type": "MultiLineString", "coordinates": coords}
 
 
 def _load_multipolygon(big_endian, type_bytes, data_bytes, reverse_axes=False):
+    """Decode WKB multipolygon coordinates using the supplied byte order and axis order."""
     endian_token = ">" if big_endian else "<"
 
     is_m = False
@@ -798,7 +798,7 @@ def _load_multipolygon(big_endian, type_bytes, data_bytes, reverse_axes=False):
     else:
         dim = _INT_TO_DIM_LABEL[num_dims]
 
-    [num_polys] = struct.unpack("%sl" % endian_token, as_bin_str(take(4, data_bytes)))
+    [num_polys] = struct.unpack(f"{endian_token}l", as_bin_str(take(4, data_bytes)))
     coords = []
     while True:
         polygon = []
@@ -811,13 +811,11 @@ def _load_multipolygon(big_endian, type_bytes, data_bytes, reverse_axes=False):
             assert poly_endian == LITTLE_ENDIAN
             assert poly_type[::-1] == _WKB[dim]["Polygon"]
 
-        [num_rings] = struct.unpack(
-            "%sl" % endian_token, as_bin_str(take(4, data_bytes))
-        )
+        [num_rings] = struct.unpack(f"{endian_token}l", as_bin_str(take(4, data_bytes)))
         for _ in range(num_rings):
             ring = []
             [num_verts] = struct.unpack(
-                "%sl" % endian_token, as_bin_str(take(4, data_bytes))
+                f"{endian_token}l", as_bin_str(take(4, data_bytes))
             )
             for _ in range(num_verts):
                 vert_wkb = as_bin_str(take(8 * num_dims, data_bytes))
@@ -836,13 +834,16 @@ def _load_multipolygon(big_endian, type_bytes, data_bytes, reverse_axes=False):
         if len(coords) == num_polys:
             break
 
-    return dict(type="MultiPolygon", coordinates=coords)
+    return {"type": "MultiPolygon", "coordinates": coords}
 
 
 def _check_dimensionality(geom, num_dims):
+    """Raise an exception if the sampled geometry dimensionality differs from num_dims."""
+
     def first_geom(gc):
+        """Return the first immediate member that is not a geometry collection."""
         for g in gc["geometries"]:
-            if not g["type"] == "GeometryCollection":
+            if g["type"] != "GeometryCollection":
                 return g
 
     first_vert = {
@@ -853,12 +854,13 @@ def _check_dimensionality(geom, num_dims):
         "MultiPolygon": lambda x: x["coordinates"][0][0][0],
         "GeometryCollection": first_geom,
     }
-    if not len(first_vert[geom["type"]](geom)) == num_dims:
+    if len(first_vert[geom["type"]](geom)) != num_dims:
         error = "Cannot mix dimensionality in a geometry"
-        raise Exception(error)
+        raise InvalidGeoJSONException(error)
 
 
 def _load_geometrycollection(big_endian, type_bytes, data_bytes, reverse_axes=False):
+    """Decode WKB geometrycollection coordinates using the supplied byte order and axis order."""
     endian_token = ">" if big_endian else "<"
 
     is_m = False
@@ -874,7 +876,7 @@ def _load_geometrycollection(big_endian, type_bytes, data_bytes, reverse_axes=Fa
         num_dims = 4
 
     geometries = []
-    [num_geoms] = struct.unpack("%sl" % endian_token, as_bin_str(take(4, data_bytes)))
+    [num_geoms] = struct.unpack(f"{endian_token}l", as_bin_str(take(4, data_bytes)))
     while True:
         geometry = loads(data_bytes)
         if is_m:
@@ -887,7 +889,7 @@ def _load_geometrycollection(big_endian, type_bytes, data_bytes, reverse_axes=Fa
         if len(geometries) == num_geoms:
             break
 
-    return dict(type="GeometryCollection", geometries=geometries)
+    return {"type": "GeometryCollection", "geometries": geometries}
 
 
 _dumps_registry = {

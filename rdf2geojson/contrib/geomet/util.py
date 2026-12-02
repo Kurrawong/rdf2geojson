@@ -11,8 +11,8 @@
 #  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
-import itertools
 import collections.abc as collections
+import itertools
 
 
 def block_splitter(data, block_size):
@@ -67,6 +67,7 @@ def take(n, iterable):
 
 
 def as_bin_str(a_list):
+    """Convert an iterable of byte values to bytes."""
     return bytes(a_list)
 
 
@@ -78,7 +79,7 @@ def round_geom(geom, precision=None):
         if precision is not None:
             xp = [round(v, precision) for v in xp]
             yp = [round(v, precision) for v in yp]
-        new_coords = tuple(zip(xp, yp))[0]
+        new_coords = next(zip(xp, yp))
     if geom["type"] in ["LineString", "MultiPoint"]:
         xp, yp = zip(*geom["coordinates"])
         if precision is not None:
@@ -114,13 +115,13 @@ def flatten_multi_dim(sequence):
     """
     for x in sequence:
         if isinstance(x, collections.Iterable) and not isinstance(x, str):
-            for y in flatten_multi_dim(x):
-                yield y
+            yield from flatten_multi_dim(x)
         else:
             yield x
 
 
 def endian_token(is_little_endian):
+    """Return the struct byte-order token for the requested endianness."""
     if is_little_endian:
         return "<"
     else:

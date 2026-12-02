@@ -14,12 +14,16 @@
 
 import struct as _struct
 
+from . import wkb as _wkb
 from .util import (
     as_bin_str as _as_bin_str,
-    take as _take,
+)
+from .util import (
     endian_token as _endian_token,
 )
-from . import wkb as _wkb
+from .util import (
+    take as _take,
+)
 
 
 def dump(obj, dest_file, big_endian=True):
@@ -131,8 +135,8 @@ def loads(string):
     header = _as_bin_str(_take(_GeoPackage.HEADER_LEN, string))
 
     _check_is_valid(header)
-    g, p, version, empty, envelope_indicator, is_little_endian, srid = _parse_header(
-        header
+    _g, _p, _version, _empty, envelope_indicator, is_little_endian, srid = (
+        _parse_header(header)
     )
 
     wkb_offset = _get_wkb_offset(envelope_indicator)
@@ -368,7 +372,7 @@ def _check_is_valid(data):
     valid, reason = is_valid(data)
     if not valid:
         raise ValueError(
-            "Could not read Geopackage geometry " "because of errors: " + reason
+            "Could not read Geopackage geometry because of errors: " + reason
         )
 
 

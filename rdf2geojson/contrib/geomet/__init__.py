@@ -13,7 +13,7 @@
 #  limitations under the License.
 __version__ = "1.1.0"
 
+from . import esri, geopackage, wkb, wkt
 from ._exception import InvalidGeoJSONException
-from . import wkt, wkb, esri, geopackage
 
-__all__ = ["InvalidGeoJSONException", "wkt", "wkb", "esri", "geopackage"]
+__all__ = ["InvalidGeoJSONException", "esri", "geopackage", "wkb", "wkt"]
