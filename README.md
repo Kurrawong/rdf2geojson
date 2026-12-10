@@ -108,6 +108,35 @@ task tests
 
 The Taskfile command requires [Task](https://taskfile.dev/). Without Task, run `poetry run pytest -ra` directly.
 
+## PyPI metadata and signed provenance
+
+Package metadata records the maintainer contact and links to the project homepage, source repository, documentation,
+issue tracker, and release history. These links are included in both the wheel metadata and source distribution.
+
+[The publishing workflow](.github/workflows/publish.yml) builds and checks distributions from a published GitHub
+release tag, then uploads them to PyPI using Trusted Publishing and signed PyPI Publish attestations. The tag must
+exactly match the package version, for example `0.10.3`. Prereleases are excluded. Build and publish jobs are separate;
+only the publish job can request an OIDC identity. Actions are pinned to commit SHAs.
+
+Before using the workflow, register a GitHub Trusted Publisher for the existing `rdf2geojson` project in PyPI's
+Publishing settings with these values:
+
+| Setting | Value |
+| --- | --- |
+| Repository owner | `Kurrawong` |
+| Repository name | `rdf2geojson` |
+| Workflow filename | `publish.yml` |
+| Environment name | `pypi` |
+
+See [PyPI's Trusted Publisher setup instructions](https://docs.pypi.org/trusted-publishers/adding-a-publisher/).
+The workflow must be committed and pushed before creating a new release. Use it instead of a separate local
+`poetry publish` upload: attestations are attached during upload, and this workflow cannot add them to files that
+have already been published. The existing 0.10.2 distributions were published locally without these attestations.
+
+On future releases, PyPI's file details will show the signed publisher identity and repository/workflow information.
+These cryptographic attestations are distinct from the descriptive project links in package metadata.
+See [PyPI's attestation documentation](https://docs.pypi.org/attestations/producing-attestations/).
+
 ## License and contributing
 
 Licensed under the [BSD 3-Clause License](https://opensource.org/license/BSD-3-clause). See [LICENSE](LICENSE).

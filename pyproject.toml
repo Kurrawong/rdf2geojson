@@ -1,11 +1,19 @@
 [tool.poetry]
 name = "rdf2geojson"
-version = "0.10.2"
+version = "0.10.3"
 description = "A Python package that converts any RDF to GeoJSON"
 authors = ["Ashley Sommer <ashley.sommer@dcceew.gov.au>"]
+maintainers = ["Nicholas J. Car <nick@kurrawong.ai>"]
 license = "BSD-3-Clause"
 readme = "README.md"
+homepage = "https://github.com/Kurrawong/rdf2geojson"
+repository = "https://github.com/Kurrawong/rdf2geojson"
+documentation = "https://github.com/Kurrawong/rdf2geojson/blob/main/README.md"
 packages = [{include = "rdf2geojson"}]
+
+[tool.poetry.urls]
+Issues = "https://github.com/Kurrawong/rdf2geojson/issues"
+Changelog = "https://github.com/Kurrawong/rdf2geojson/releases"
 
 [tool.poetry.dependencies]
 python = "^3.12"
