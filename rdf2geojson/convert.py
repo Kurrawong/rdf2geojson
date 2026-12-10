@@ -234,7 +234,7 @@ def make_json_representation_of_obj(
 ) -> Mapping[Any, Any] | list[Any] | str | int | float:
     """Convert an RDF term to a JSON property value.
 
-    Preserve custom literal datatypes as mappings, or append a datatype label
+    Preserve custom literal datatypes as mappings, or return their lexical value
     when flatten is true. Date and time literals use ISO representations.
     """
     if isinstance(obj, Literal):
@@ -257,15 +257,33 @@ def make_json_representation_of_obj(
             # This will be one of our custom datatypes (eg, waMuseumID)
             if obj.datatype is not None:
                 if flatten:
-                    dt_label = _get_annotation_label(g, obj.datatype)
-                    if dt_label is None:
-                        dt_label = str(obj.datatype).rsplit("/", 1)[-1]
-                    return f"{obj!s} ({dt_label})"
+                    return str(obj)
                 else:
                     return {"datatype": str(obj.datatype), "value": str(obj)}
             else:
                 return str(obj)
     return str(obj)
+
+
+def _human_property_value(value: Any) -> Any:
+    """Shorten SOSA and TERN IRIs in human-readable property values.
+
+    Handle semicolon-separated display values and nested values without
+    changing property names, other IRI namespaces, or embedded IRIs in prose.
+    """
+    if isinstance(value, str):
+        parts = value.split("; ")
+        for index, part in enumerate(parts):
+            for prefix in (str(SOSA), str(TERN)):
+                if part.startswith(prefix):
+                    parts[index] = part.removeprefix(prefix)
+                    break
+        return "; ".join(parts)
+    if isinstance(value, list):
+        return [_human_property_value(item) for item in value]
+    if isinstance(value, dict):
+        return {key: _human_property_value(item) for key, item in value.items()}
+    return value
 
 
 def parse_geometry(
@@ -1266,6 +1284,7 @@ def get_features_collections_for_human(
 
         if "title" not in extras and anot is not None:
             extras["title"] = anot
+        props = _human_property_value(props)
         props["uri"] = str(f)
         fcs.append((f, FeatureCollection([], id=_id, metadata=props, **extras)))
     return fcs
@@ -1885,6 +1904,7 @@ def get_converted_features_for_human(
                     props[add_key] = add_value[0]
         if "title" not in extras and anot is not None:
             extras["title"] = anot
+        props = _human_property_value(props)
         props["uri"] = str(f)
         use_geometry = None
         use_geo_literal = None
