@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 from collections.abc import Callable, Mapping
 from functools import lru_cache
@@ -70,6 +71,11 @@ PrezType = PREZ.type
 PrezLabel = PREZ.label
 PrezValue = PREZ.value
 RDFType = RDF.type
+_SPACED_UUID = re.compile(
+    r"\b([0-9a-f]{8})\s+([0-9a-f]{4})\s+([0-9a-f]{4})\s+"
+    r"([0-9a-f]{4})\s+([0-9a-f]{12})\b",
+    re.IGNORECASE,
+)
 
 observation_temporal_predicates = [
     SCHEMA.temporal,
@@ -1290,6 +1296,11 @@ def get_features_collections_for_human(
     return fcs
 
 
+def _feature_name(label: str) -> str:
+    """Keep UUIDs hyphenated in Feature names, including UUIDs spaced upstream."""
+    return _SPACED_UUID.sub(lambda match: "-".join(match.groups()), label)
+
+
 def get_converted_features(
     g: SourceGraph,
     fc: URIRef | None = None,
@@ -1348,8 +1359,8 @@ def get_converted_features(
                     # Not a Schema.org Collection, treat as a normal property
                     is_part_of.add(obj)
                 continue
-            elif pred in (RDFS.label, SKOS.prefLabel) and "title" not in extras:
-                extras["title"] = str(obj)
+            elif pred in (RDFS.label, SKOS.prefLabel) and "name" not in extras:
+                extras["name"] = _feature_name(str(obj))
             elif pred == GEO.hasDefaultGeometry:
                 default_geometry = _extract_geoms(g, pred, obj)
                 continue
@@ -1503,8 +1514,8 @@ def get_converted_features(
         props["rdf:subject"] = str(f)
         if types:
             props["rdf:type"] = [str(t) for t in types]
-        if "title" not in extras and anot is not None:
-            extras["title"] = anot
+        if "name" not in extras and anot is not None:
+            extras["name"] = _feature_name(anot)
         if len(prop_contexts) > 0:
             prop_contexts["@vocab"] = "https://purl.org/geojson/vocab#"
             props["@context"] = prop_contexts
@@ -1574,8 +1585,8 @@ def get_converted_features_for_human(
                 anot = str(obj)
                 continue
             elif pred in (RDFS.label, SKOS.prefLabel):
-                if "title" not in extras:
-                    extras["title"] = str(obj)
+                if "name" not in extras:
+                    extras["name"] = _feature_name(str(obj))
                 additional_properties_dict["label"].append(str(obj))
                 continue
             elif pred == SCHEMA_isPartOf:
@@ -1902,22 +1913,19 @@ def get_converted_features_for_human(
                     props[add_key] = "; ".join(add_value)
                 else:
                     props[add_key] = add_value[0]
-        if "title" not in extras and anot is not None:
-            extras["title"] = anot
+        if "name" not in extras and anot is not None:
+            extras["name"] = _feature_name(anot)
         props = _human_property_value(props)
         props["uri"] = str(f)
         use_geometry = None
-        use_geo_literal = None
         if default_geometry is not None:
-            use_geo_literal, use_geometry = default_geometry[0]
+            _, use_geometry = default_geometry[0]
         elif len(geoms) > 0:
-            use_geo_literal, use_geometry = geoms[0][0]
+            _, use_geometry = geoms[0][0]
         elif bounding_box is not None:
-            use_geo_literal, use_geometry = bounding_box[0]
+            _, use_geometry = bounding_box[0]
         elif centroid is not None:
-            use_geo_literal, use_geometry = centroid[0]
-        if use_geo_literal is not None and "ewkt" not in props:
-            props["ewkt"] = geosparql_wkt_to_ewkt(str(use_geo_literal))
+            _, use_geometry = centroid[0]
         if use_geometry is not None:
             fs.append(Feature(_id, geometry=use_geometry, properties=props, **extras))
 

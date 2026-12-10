@@ -9,7 +9,7 @@
     "features": [
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8dc32901-3c9e-0f78-332a-cc850d5cefaa",
             "geometry": {
                 "type": "Point",
@@ -47,13 +47,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/0bb710c3-e924-4969-8a97-47964c46eb8b/feature-of-interest/plant-population-0e55af83-0d8a-3e61-116e-aa7df5086abb/8dc32901-3c9e-0f78-332a-cc850d5cefaa",
-                "ewkt": "SRID=7844; POINT (-34.6528689 142.5411738)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/0bb710c3-e924-4969-8a97-47964c46eb8b/feature-of-interest/plant-population-0e55af83-0d8a-3e61-116e-aa7df5086abb/8dc32901-3c9e-0f78-332a-cc850d5cefaa"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8dc32901-3c9e-0f78-332a-cc850d5cefaa",
             "geometry": {
                 "type": "Point",
@@ -91,13 +90,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/0bb710c3-e924-4969-8a97-47964c46eb8b/feature-of-interest/plant-population-737ce5fd-b230-b252-2051-543d1337efa2/8dc32901-3c9e-0f78-332a-cc850d5cefaa",
-                "ewkt": "SRID=7844; POINT (-34.6528689 142.5411738)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/0bb710c3-e924-4969-8a97-47964c46eb8b/feature-of-interest/plant-population-737ce5fd-b230-b252-2051-543d1337efa2/8dc32901-3c9e-0f78-332a-cc850d5cefaa"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8dc32901-3c9e-0f78-332a-cc850d5cefaa",
             "geometry": {
                 "type": "Point",
@@ -135,13 +133,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/0bb710c3-e924-4969-8a97-47964c46eb8b/feature-of-interest/plant-population-79951b31-8020-1c81-8e43-2dbf806f720a/8dc32901-3c9e-0f78-332a-cc850d5cefaa",
-                "ewkt": "SRID=7844; POINT (-34.6528689 142.5411738)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/0bb710c3-e924-4969-8a97-47964c46eb8b/feature-of-interest/plant-population-79951b31-8020-1c81-8e43-2dbf806f720a/8dc32901-3c9e-0f78-332a-cc850d5cefaa"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8dc32901-3c9e-0f78-332a-cc850d5cefaa",
             "geometry": {
                 "type": "Point",
@@ -179,13 +176,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/0bb710c3-e924-4969-8a97-47964c46eb8b/feature-of-interest/plant-population-83a38d5e-8a32-b0be-7197-e29e55cf9cd6/8dc32901-3c9e-0f78-332a-cc850d5cefaa",
-                "ewkt": "SRID=7844; POINT (-34.6528689 142.5411738)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/0bb710c3-e924-4969-8a97-47964c46eb8b/feature-of-interest/plant-population-83a38d5e-8a32-b0be-7197-e29e55cf9cd6/8dc32901-3c9e-0f78-332a-cc850d5cefaa"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8dc32901-3c9e-0f78-332a-cc850d5cefaa",
             "geometry": {
                 "type": "Point",
@@ -223,13 +219,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/0bb710c3-e924-4969-8a97-47964c46eb8b/feature-of-interest/plant-population-b8425130-790e-eebd-3253-9e3c6b10498c/8dc32901-3c9e-0f78-332a-cc850d5cefaa",
-                "ewkt": "SRID=7844; POINT (-34.6528689 142.5411738)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/0bb710c3-e924-4969-8a97-47964c46eb8b/feature-of-interest/plant-population-b8425130-790e-eebd-3253-9e3c6b10498c/8dc32901-3c9e-0f78-332a-cc850d5cefaa"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8dc32901-3c9e-0f78-332a-cc850d5cefaa",
             "geometry": {
                 "type": "Point",
@@ -263,13 +258,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/0bb710c3-e924-4969-8a97-47964c46eb8b/feature-of-interest/plant-population-bad11dcf-38a2-9c93-ab22-c3faf7dd1a06/8dc32901-3c9e-0f78-332a-cc850d5cefaa",
-                "ewkt": "SRID=7844; POINT (-34.6528689 142.5411738)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/0bb710c3-e924-4969-8a97-47964c46eb8b/feature-of-interest/plant-population-bad11dcf-38a2-9c93-ab22-c3faf7dd1a06/8dc32901-3c9e-0f78-332a-cc850d5cefaa"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8dc32901-3c9e-0f78-332a-cc850d5cefaa",
             "geometry": {
                 "type": "Point",
@@ -303,13 +297,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/0bb710c3-e924-4969-8a97-47964c46eb8b/feature-of-interest/plant-population-d029b173-683f-3223-40cd-4401f502b016/8dc32901-3c9e-0f78-332a-cc850d5cefaa",
-                "ewkt": "SRID=7844; POINT (-34.6528689 142.5411738)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/0bb710c3-e924-4969-8a97-47964c46eb8b/feature-of-interest/plant-population-d029b173-683f-3223-40cd-4401f502b016/8dc32901-3c9e-0f78-332a-cc850d5cefaa"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "4ac09bc8-ff50-50e8-b0db-3a165428abe3",
             "geometry": {
                 "type": "Point",
@@ -347,13 +340,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/1f791fb5-8212-4ff6-8dd1-02c8e79f5565/feature-of-interest/plant-population-2cbb4ee0-c9c3-10ac-24bc-c23946cc5556/4ac09bc8-ff50-50e8-b0db-3a165428abe3",
-                "ewkt": "SRID=7844; POINT (-34.6429176 142.991049)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/1f791fb5-8212-4ff6-8dd1-02c8e79f5565/feature-of-interest/plant-population-2cbb4ee0-c9c3-10ac-24bc-c23946cc5556/4ac09bc8-ff50-50e8-b0db-3a165428abe3"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "4ac09bc8-ff50-50e8-b0db-3a165428abe3",
             "geometry": {
                 "type": "Point",
@@ -391,13 +383,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/1f791fb5-8212-4ff6-8dd1-02c8e79f5565/feature-of-interest/plant-population-5a6a9a9f-c07d-a40a-63de-21461e885543/4ac09bc8-ff50-50e8-b0db-3a165428abe3",
-                "ewkt": "SRID=7844; POINT (-34.6429176 142.991049)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/1f791fb5-8212-4ff6-8dd1-02c8e79f5565/feature-of-interest/plant-population-5a6a9a9f-c07d-a40a-63de-21461e885543/4ac09bc8-ff50-50e8-b0db-3a165428abe3"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "4ac09bc8-ff50-50e8-b0db-3a165428abe3",
             "geometry": {
                 "type": "Point",
@@ -435,13 +426,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/1f791fb5-8212-4ff6-8dd1-02c8e79f5565/feature-of-interest/plant-population-b975e17e-912d-de4f-9529-0ad5cedf9f3c/4ac09bc8-ff50-50e8-b0db-3a165428abe3",
-                "ewkt": "SRID=7844; POINT (-34.6429176 142.991049)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/1f791fb5-8212-4ff6-8dd1-02c8e79f5565/feature-of-interest/plant-population-b975e17e-912d-de4f-9529-0ad5cedf9f3c/4ac09bc8-ff50-50e8-b0db-3a165428abe3"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "4ac09bc8-ff50-50e8-b0db-3a165428abe3",
             "geometry": {
                 "type": "Point",
@@ -479,13 +469,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/1f791fb5-8212-4ff6-8dd1-02c8e79f5565/feature-of-interest/plant-population-ce28bc12-3149-6a73-92b7-35e99dfd2e20/4ac09bc8-ff50-50e8-b0db-3a165428abe3",
-                "ewkt": "SRID=7844; POINT (-34.6429176 142.991049)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/1f791fb5-8212-4ff6-8dd1-02c8e79f5565/feature-of-interest/plant-population-ce28bc12-3149-6a73-92b7-35e99dfd2e20/4ac09bc8-ff50-50e8-b0db-3a165428abe3"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "4ac09bc8-ff50-50e8-b0db-3a165428abe3",
             "geometry": {
                 "type": "Point",
@@ -523,13 +512,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/1f791fb5-8212-4ff6-8dd1-02c8e79f5565/feature-of-interest/plant-population-d9a552c5-0b9e-3660-f6db-cdce9f117db3/4ac09bc8-ff50-50e8-b0db-3a165428abe3",
-                "ewkt": "SRID=7844; POINT (-34.6429176 142.991049)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/1f791fb5-8212-4ff6-8dd1-02c8e79f5565/feature-of-interest/plant-population-d9a552c5-0b9e-3660-f6db-cdce9f117db3/4ac09bc8-ff50-50e8-b0db-3a165428abe3"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "4ac09bc8-ff50-50e8-b0db-3a165428abe3",
             "geometry": {
                 "type": "Point",
@@ -567,13 +555,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/1f791fb5-8212-4ff6-8dd1-02c8e79f5565/feature-of-interest/plant-population-fb10732f-cc71-24fb-bfc9-e80fc055f1d4/4ac09bc8-ff50-50e8-b0db-3a165428abe3",
-                "ewkt": "SRID=7844; POINT (-34.6429176 142.991049)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/1f791fb5-8212-4ff6-8dd1-02c8e79f5565/feature-of-interest/plant-population-fb10732f-cc71-24fb-bfc9-e80fc055f1d4/4ac09bc8-ff50-50e8-b0db-3a165428abe3"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "3c6a774a-296d-3e9f-5715-8d99a4fd945d",
             "geometry": {
                 "type": "Point",
@@ -601,13 +588,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/29ba392e-2807-444e-8791-ca77db14477d/feature-of-interest/animal-occurrence-61f49ddf-fa6d-f777-2a51-74c7f5a87bd0/3c6a774a-296d-3e9f-5715-8d99a4fd945d",
-                "ewkt": "SRID=7844; POINT (-34.5502036 142.8064699)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/29ba392e-2807-444e-8791-ca77db14477d/feature-of-interest/animal-occurrence-61f49ddf-fa6d-f777-2a51-74c7f5a87bd0/3c6a774a-296d-3e9f-5715-8d99a4fd945d"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "543e3486-884a-e446-afff-8e771dd9bf49",
             "geometry": {
                 "type": "Point",
@@ -635,13 +621,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/50b975e9-ce60-47f3-bb75-5e46b7e75dcd/feature-of-interest/animal-occurrence-17eff40c-f95d-10c0-bd4e-3b15437bfc7e/543e3486-884a-e446-afff-8e771dd9bf49",
-                "ewkt": "SRID=7844; POINT (-34.550264982007555 142.80626922347918)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/50b975e9-ce60-47f3-bb75-5e46b7e75dcd/feature-of-interest/animal-occurrence-17eff40c-f95d-10c0-bd4e-3b15437bfc7e/543e3486-884a-e446-afff-8e771dd9bf49"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "543e3486-884a-e446-afff-8e771dd9bf49",
             "geometry": {
                 "type": "Point",
@@ -669,13 +654,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/50b975e9-ce60-47f3-bb75-5e46b7e75dcd/feature-of-interest/animal-occurrence-1ae66627-8acf-53dd-0002-0c7b77654af2/543e3486-884a-e446-afff-8e771dd9bf49",
-                "ewkt": "SRID=7844; POINT (-34.550264982007555 142.80626922347918)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/50b975e9-ce60-47f3-bb75-5e46b7e75dcd/feature-of-interest/animal-occurrence-1ae66627-8acf-53dd-0002-0c7b77654af2/543e3486-884a-e446-afff-8e771dd9bf49"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "543e3486-884a-e446-afff-8e771dd9bf49",
             "geometry": {
                 "type": "Point",
@@ -703,13 +687,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/50b975e9-ce60-47f3-bb75-5e46b7e75dcd/feature-of-interest/animal-occurrence-3067bb25-37fb-5f0f-331f-4d78a3e908d6/543e3486-884a-e446-afff-8e771dd9bf49",
-                "ewkt": "SRID=7844; POINT (-34.550264982007555 142.80626922347918)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/50b975e9-ce60-47f3-bb75-5e46b7e75dcd/feature-of-interest/animal-occurrence-3067bb25-37fb-5f0f-331f-4d78a3e908d6/543e3486-884a-e446-afff-8e771dd9bf49"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "543e3486-884a-e446-afff-8e771dd9bf49",
             "geometry": {
                 "type": "Point",
@@ -737,13 +720,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/50b975e9-ce60-47f3-bb75-5e46b7e75dcd/feature-of-interest/animal-occurrence-6d049ed1-6937-8895-6233-f2f4904d2275/543e3486-884a-e446-afff-8e771dd9bf49",
-                "ewkt": "SRID=7844; POINT (-34.550264982007555 142.80626922347918)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/50b975e9-ce60-47f3-bb75-5e46b7e75dcd/feature-of-interest/animal-occurrence-6d049ed1-6937-8895-6233-f2f4904d2275/543e3486-884a-e446-afff-8e771dd9bf49"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "543e3486-884a-e446-afff-8e771dd9bf49",
             "geometry": {
                 "type": "Point",
@@ -771,13 +753,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/50b975e9-ce60-47f3-bb75-5e46b7e75dcd/feature-of-interest/animal-occurrence-6fd3e4c6-4edc-68b2-7057-dd5678a20f0c/543e3486-884a-e446-afff-8e771dd9bf49",
-                "ewkt": "SRID=7844; POINT (-34.550264982007555 142.80626922347918)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/50b975e9-ce60-47f3-bb75-5e46b7e75dcd/feature-of-interest/animal-occurrence-6fd3e4c6-4edc-68b2-7057-dd5678a20f0c/543e3486-884a-e446-afff-8e771dd9bf49"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "543e3486-884a-e446-afff-8e771dd9bf49",
             "geometry": {
                 "type": "Point",
@@ -805,13 +786,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/50b975e9-ce60-47f3-bb75-5e46b7e75dcd/feature-of-interest/animal-occurrence-bc111bb6-b15f-384a-1443-e9e085fc7130/543e3486-884a-e446-afff-8e771dd9bf49",
-                "ewkt": "SRID=7844; POINT (-34.550264982007555 142.80626922347918)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/50b975e9-ce60-47f3-bb75-5e46b7e75dcd/feature-of-interest/animal-occurrence-bc111bb6-b15f-384a-1443-e9e085fc7130/543e3486-884a-e446-afff-8e771dd9bf49"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -839,13 +819,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-0d9a45d6-e173-77bf-64bc-9cba9dc99716/0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
-                "ewkt": "SRID=7844; POINT (-34.581615677768134 142.56974142444403)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-0d9a45d6-e173-77bf-64bc-9cba9dc99716/0376ee6d-dc74-4a91-e67a-271e3e7fbc50"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -873,13 +852,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-1ba65637-5767-b254-6fa1-1b17272bd31a/0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
-                "ewkt": "SRID=7844; POINT (-34.581615677768134 142.56974142444403)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-1ba65637-5767-b254-6fa1-1b17272bd31a/0376ee6d-dc74-4a91-e67a-271e3e7fbc50"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -907,13 +885,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-1f85410c-a6e6-401d-4ae3-4c4c293b008d/0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
-                "ewkt": "SRID=7844; POINT (-34.581615677768134 142.56974142444403)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-1f85410c-a6e6-401d-4ae3-4c4c293b008d/0376ee6d-dc74-4a91-e67a-271e3e7fbc50"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -941,13 +918,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-6e45bc94-2357-cf48-65b3-43b8e66e1ef5/0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
-                "ewkt": "SRID=7844; POINT (-34.581615677768134 142.56974142444403)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-6e45bc94-2357-cf48-65b3-43b8e66e1ef5/0376ee6d-dc74-4a91-e67a-271e3e7fbc50"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -975,13 +951,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-9fda1385-b472-ad7f-08d5-3473b6aa6edb/0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
-                "ewkt": "SRID=7844; POINT (-34.581615677768134 142.56974142444403)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-9fda1385-b472-ad7f-08d5-3473b6aa6edb/0376ee6d-dc74-4a91-e67a-271e3e7fbc50"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -1009,13 +984,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-cbe2cd9f-04ba-32e9-0404-265c68e70064/0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
-                "ewkt": "SRID=7844; POINT (-34.581615677768134 142.56974142444403)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-cbe2cd9f-04ba-32e9-0404-265c68e70064/0376ee6d-dc74-4a91-e67a-271e3e7fbc50"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -1043,13 +1017,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-e9621c78-76fe-e1b1-5afa-2299a045e462/0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
-                "ewkt": "SRID=7844; POINT (-34.581615677768134 142.56974142444403)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-e9621c78-76fe-e1b1-5afa-2299a045e462/0376ee6d-dc74-4a91-e67a-271e3e7fbc50"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -1077,13 +1050,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-fd157929-cf00-a2f8-1554-42944dfbc231/0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
-                "ewkt": "SRID=7844; POINT (-34.581615677768134 142.56974142444403)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/5dba240a-585a-4ce1-acbe-39ec0fc3e757/feature-of-interest/animal-occurrence-fd157929-cf00-a2f8-1554-42944dfbc231/0376ee6d-dc74-4a91-e67a-271e3e7fbc50"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "28de0cc1-64df-5d4c-7eec-51e612d88312",
             "geometry": {
                 "type": "Point",
@@ -1121,13 +1093,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/635ba1d8-9e68-4fae-823e-ea6cc0d41838/feature-of-interest/plant-population-3137af94-fb64-341c-23dd-a48e64ca844d/28de0cc1-64df-5d4c-7eec-51e612d88312",
-                "ewkt": "SRID=7844; POINT (-34.5484015 142.8556991)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/635ba1d8-9e68-4fae-823e-ea6cc0d41838/feature-of-interest/plant-population-3137af94-fb64-341c-23dd-a48e64ca844d/28de0cc1-64df-5d4c-7eec-51e612d88312"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "28de0cc1-64df-5d4c-7eec-51e612d88312",
             "geometry": {
                 "type": "Point",
@@ -1165,13 +1136,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/635ba1d8-9e68-4fae-823e-ea6cc0d41838/feature-of-interest/plant-population-7e03f479-d2ae-2bb0-cf44-fe31d5efcb8f/28de0cc1-64df-5d4c-7eec-51e612d88312",
-                "ewkt": "SRID=7844; POINT (-34.5484015 142.8556991)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/635ba1d8-9e68-4fae-823e-ea6cc0d41838/feature-of-interest/plant-population-7e03f479-d2ae-2bb0-cf44-fe31d5efcb8f/28de0cc1-64df-5d4c-7eec-51e612d88312"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "28de0cc1-64df-5d4c-7eec-51e612d88312",
             "geometry": {
                 "type": "Point",
@@ -1209,13 +1179,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/635ba1d8-9e68-4fae-823e-ea6cc0d41838/feature-of-interest/plant-population-7eb673ed-698e-1127-d435-fda2b62761f9/28de0cc1-64df-5d4c-7eec-51e612d88312",
-                "ewkt": "SRID=7844; POINT (-34.5484015 142.8556991)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/635ba1d8-9e68-4fae-823e-ea6cc0d41838/feature-of-interest/plant-population-7eb673ed-698e-1127-d435-fda2b62761f9/28de0cc1-64df-5d4c-7eec-51e612d88312"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8e089b3f-4fc9-472d-816e-aca2d279c032",
             "geometry": {
                 "type": "Point",
@@ -1249,13 +1218,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/6d959f28-ce25-4dd8-b0e0-af5a2477fd03/feature-of-interest/plant-population-20cd420f-150c-2eea-ff4c-9102eb53553a/8e089b3f-4fc9-472d-816e-aca2d279c032",
-                "ewkt": "SRID=7844; POINT (-34.58151880091879 142.5698466486357)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/6d959f28-ce25-4dd8-b0e0-af5a2477fd03/feature-of-interest/plant-population-20cd420f-150c-2eea-ff4c-9102eb53553a/8e089b3f-4fc9-472d-816e-aca2d279c032"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8e089b3f-4fc9-472d-816e-aca2d279c032",
             "geometry": {
                 "type": "Point",
@@ -1289,13 +1257,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/6d959f28-ce25-4dd8-b0e0-af5a2477fd03/feature-of-interest/plant-population-33ecefd1-aacb-7189-13e7-017f543595ae/8e089b3f-4fc9-472d-816e-aca2d279c032",
-                "ewkt": "SRID=7844; POINT (-34.58151880091879 142.5698466486357)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/6d959f28-ce25-4dd8-b0e0-af5a2477fd03/feature-of-interest/plant-population-33ecefd1-aacb-7189-13e7-017f543595ae/8e089b3f-4fc9-472d-816e-aca2d279c032"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8e089b3f-4fc9-472d-816e-aca2d279c032",
             "geometry": {
                 "type": "Point",
@@ -1329,13 +1296,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/6d959f28-ce25-4dd8-b0e0-af5a2477fd03/feature-of-interest/plant-population-46ecff0c-3329-2ebd-87df-ffb4ad77f975/8e089b3f-4fc9-472d-816e-aca2d279c032",
-                "ewkt": "SRID=7844; POINT (-34.58151880091879 142.5698466486357)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/6d959f28-ce25-4dd8-b0e0-af5a2477fd03/feature-of-interest/plant-population-46ecff0c-3329-2ebd-87df-ffb4ad77f975/8e089b3f-4fc9-472d-816e-aca2d279c032"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8e089b3f-4fc9-472d-816e-aca2d279c032",
             "geometry": {
                 "type": "Point",
@@ -1369,13 +1335,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/6d959f28-ce25-4dd8-b0e0-af5a2477fd03/feature-of-interest/plant-population-f1864916-b741-aaa4-491b-55c671ec6c07/8e089b3f-4fc9-472d-816e-aca2d279c032",
-                "ewkt": "SRID=7844; POINT (-34.58151880091879 142.5698466486357)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/6d959f28-ce25-4dd8-b0e0-af5a2477fd03/feature-of-interest/plant-population-f1864916-b741-aaa4-491b-55c671ec6c07/8e089b3f-4fc9-472d-816e-aca2d279c032"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -1413,13 +1378,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-09ab68b9-d04a-6e87-ddc6-8f2b93338db9/9cb89c55-e56b-35ad-e407-084bc5edc6e2",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-09ab68b9-d04a-6e87-ddc6-8f2b93338db9/9cb89c55-e56b-35ad-e407-084bc5edc6e2"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -1457,13 +1421,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-0cdb8642-3810-5feb-48e5-e42dfc400a7d/9cb89c55-e56b-35ad-e407-084bc5edc6e2",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-0cdb8642-3810-5feb-48e5-e42dfc400a7d/9cb89c55-e56b-35ad-e407-084bc5edc6e2"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -1501,13 +1464,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-2b25647c-4743-f383-c46d-5af8cd72a11e/9cb89c55-e56b-35ad-e407-084bc5edc6e2",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-2b25647c-4743-f383-c46d-5af8cd72a11e/9cb89c55-e56b-35ad-e407-084bc5edc6e2"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -1545,13 +1507,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-33c7d6d4-b394-70a6-aa7f-b9fc1cd01a12/9cb89c55-e56b-35ad-e407-084bc5edc6e2",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-33c7d6d4-b394-70a6-aa7f-b9fc1cd01a12/9cb89c55-e56b-35ad-e407-084bc5edc6e2"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -1589,13 +1550,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-3bacc960-e56a-1728-2ee6-5cd5dc5f4db1/9cb89c55-e56b-35ad-e407-084bc5edc6e2",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-3bacc960-e56a-1728-2ee6-5cd5dc5f4db1/9cb89c55-e56b-35ad-e407-084bc5edc6e2"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -1633,13 +1593,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-4e4a8ae4-8f16-9f37-df57-55e840437b36/9cb89c55-e56b-35ad-e407-084bc5edc6e2",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-4e4a8ae4-8f16-9f37-df57-55e840437b36/9cb89c55-e56b-35ad-e407-084bc5edc6e2"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -1677,13 +1636,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-85748a3f-37e5-8dbf-7f1f-33bf5bd026d5/9cb89c55-e56b-35ad-e407-084bc5edc6e2",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-85748a3f-37e5-8dbf-7f1f-33bf5bd026d5/9cb89c55-e56b-35ad-e407-084bc5edc6e2"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -1721,13 +1679,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-86dce1ef-1cdc-f888-dea6-60323df0fe98/9cb89c55-e56b-35ad-e407-084bc5edc6e2",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-86dce1ef-1cdc-f888-dea6-60323df0fe98/9cb89c55-e56b-35ad-e407-084bc5edc6e2"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -1765,13 +1722,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-8c43725a-ba6c-2b30-33bf-c9f258413cf6/9cb89c55-e56b-35ad-e407-084bc5edc6e2",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-8c43725a-ba6c-2b30-33bf-c9f258413cf6/9cb89c55-e56b-35ad-e407-084bc5edc6e2"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -1809,13 +1765,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-8e650a0d-e5de-b4b8-114c-0187de41e6c2/9cb89c55-e56b-35ad-e407-084bc5edc6e2",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-8e650a0d-e5de-b4b8-114c-0187de41e6c2/9cb89c55-e56b-35ad-e407-084bc5edc6e2"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -1853,13 +1808,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-adc56d8f-e81c-8845-a7d4-b72268deed2d/9cb89c55-e56b-35ad-e407-084bc5edc6e2",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-adc56d8f-e81c-8845-a7d4-b72268deed2d/9cb89c55-e56b-35ad-e407-084bc5edc6e2"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -1897,13 +1851,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-ea778da4-c0e9-8856-2290-bfd991f113d9/9cb89c55-e56b-35ad-e407-084bc5edc6e2",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/81835916-fc22-4410-9b5c-953a6893b1ca/feature-of-interest/plant-population-ea778da4-c0e9-8856-2290-bfd991f113d9/9cb89c55-e56b-35ad-e407-084bc5edc6e2"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
             "geometry": {
                 "type": "Point",
@@ -1941,13 +1894,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/86f8e4c0-3033-4a2c-817b-21afe6e6fb26/feature-of-interest/plant-population-0358e491-1bf3-006f-8422-66bd909bab9d/04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
-                "ewkt": "SRID=7844; POINT (-34.5642421 142.6511233)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/86f8e4c0-3033-4a2c-817b-21afe6e6fb26/feature-of-interest/plant-population-0358e491-1bf3-006f-8422-66bd909bab9d/04e92ac7-d6c9-815b-6c4e-659d50ccd54f"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
             "geometry": {
                 "type": "Point",
@@ -1985,13 +1937,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/86f8e4c0-3033-4a2c-817b-21afe6e6fb26/feature-of-interest/plant-population-4eebb981-97f9-a365-4c15-32936805e1cd/04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
-                "ewkt": "SRID=7844; POINT (-34.5642421 142.6511233)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/86f8e4c0-3033-4a2c-817b-21afe6e6fb26/feature-of-interest/plant-population-4eebb981-97f9-a365-4c15-32936805e1cd/04e92ac7-d6c9-815b-6c4e-659d50ccd54f"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
             "geometry": {
                 "type": "Point",
@@ -2029,13 +1980,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/86f8e4c0-3033-4a2c-817b-21afe6e6fb26/feature-of-interest/plant-population-be780a5e-58d4-78e8-3746-5b1592f74e56/04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
-                "ewkt": "SRID=7844; POINT (-34.5642421 142.6511233)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/86f8e4c0-3033-4a2c-817b-21afe6e6fb26/feature-of-interest/plant-population-be780a5e-58d4-78e8-3746-5b1592f74e56/04e92ac7-d6c9-815b-6c4e-659d50ccd54f"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
             "geometry": {
                 "type": "Point",
@@ -2073,13 +2023,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/86f8e4c0-3033-4a2c-817b-21afe6e6fb26/feature-of-interest/plant-population-c746828d-4469-3690-1708-91a83043685e/04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
-                "ewkt": "SRID=7844; POINT (-34.5642421 142.6511233)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/86f8e4c0-3033-4a2c-817b-21afe6e6fb26/feature-of-interest/plant-population-c746828d-4469-3690-1708-91a83043685e/04e92ac7-d6c9-815b-6c4e-659d50ccd54f"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
             "geometry": {
                 "type": "Point",
@@ -2117,13 +2066,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/86f8e4c0-3033-4a2c-817b-21afe6e6fb26/feature-of-interest/plant-population-e1562164-6cde-0ac9-f52b-b2be337c65cb/04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
-                "ewkt": "SRID=7844; POINT (-34.5642421 142.6511233)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/86f8e4c0-3033-4a2c-817b-21afe6e6fb26/feature-of-interest/plant-population-e1562164-6cde-0ac9-f52b-b2be337c65cb/04e92ac7-d6c9-815b-6c4e-659d50ccd54f"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "a2e3d33f-863c-a93b-2cd0-3ebebccb16d5",
             "geometry": {
                 "type": "Point",
@@ -2161,13 +2109,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/b96b0c22-5a30-4e08-8e65-eb05013fa0f3/feature-of-interest/plant-population-7d593da3-f221-135a-9856-f161b863b6ac/a2e3d33f-863c-a93b-2cd0-3ebebccb16d5",
-                "ewkt": "SRID=7844; POINT (-34.5502041 142.8063942)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/b96b0c22-5a30-4e08-8e65-eb05013fa0f3/feature-of-interest/plant-population-7d593da3-f221-135a-9856-f161b863b6ac/a2e3d33f-863c-a93b-2cd0-3ebebccb16d5"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "a2e3d33f-863c-a93b-2cd0-3ebebccb16d5",
             "geometry": {
                 "type": "Point",
@@ -2205,13 +2152,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/b96b0c22-5a30-4e08-8e65-eb05013fa0f3/feature-of-interest/plant-population-b2c44820-f48b-f172-7dfd-982861e4b138/a2e3d33f-863c-a93b-2cd0-3ebebccb16d5",
-                "ewkt": "SRID=7844; POINT (-34.5502041 142.8063942)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/b96b0c22-5a30-4e08-8e65-eb05013fa0f3/feature-of-interest/plant-population-b2c44820-f48b-f172-7dfd-982861e4b138/a2e3d33f-863c-a93b-2cd0-3ebebccb16d5"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "a2e3d33f-863c-a93b-2cd0-3ebebccb16d5",
             "geometry": {
                 "type": "Point",
@@ -2249,13 +2195,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/b96b0c22-5a30-4e08-8e65-eb05013fa0f3/feature-of-interest/plant-population-be66efd9-91c5-cbc5-722c-7dace4c65327/a2e3d33f-863c-a93b-2cd0-3ebebccb16d5",
-                "ewkt": "SRID=7844; POINT (-34.5502041 142.8063942)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/b96b0c22-5a30-4e08-8e65-eb05013fa0f3/feature-of-interest/plant-population-be66efd9-91c5-cbc5-722c-7dace4c65327/a2e3d33f-863c-a93b-2cd0-3ebebccb16d5"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "a2e3d33f-863c-a93b-2cd0-3ebebccb16d5",
             "geometry": {
                 "type": "Point",
@@ -2293,13 +2238,12 @@
                 "plant habit (procedure)": "Floristics - Standard Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/b96b0c22-5a30-4e08-8e65-eb05013fa0f3/feature-of-interest/plant-population-e13abaa8-4e83-1735-328f-39c3e8f0c193/a2e3d33f-863c-a93b-2cd0-3ebebccb16d5",
-                "ewkt": "SRID=7844; POINT (-34.5502041 142.8063942)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/b96b0c22-5a30-4e08-8e65-eb05013fa0f3/feature-of-interest/plant-population-e13abaa8-4e83-1735-328f-39c3e8f0c193/a2e3d33f-863c-a93b-2cd0-3ebebccb16d5"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "876b0aa9-0934-a6d4-0008-69171bef479b",
             "geometry": {
                 "type": "Point",
@@ -2337,13 +2281,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/bb467426-b8cd-4065-8124-232b739518bf/feature-of-interest/plant-population-2c466ceb-0ab8-ded9-5923-1cd37848dfc6/876b0aa9-0934-a6d4-0008-69171bef479b",
-                "ewkt": "SRID=7844; POINT (-34.6513946 142.9810351)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/bb467426-b8cd-4065-8124-232b739518bf/feature-of-interest/plant-population-2c466ceb-0ab8-ded9-5923-1cd37848dfc6/876b0aa9-0934-a6d4-0008-69171bef479b"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "876b0aa9-0934-a6d4-0008-69171bef479b",
             "geometry": {
                 "type": "Point",
@@ -2381,13 +2324,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/bb467426-b8cd-4065-8124-232b739518bf/feature-of-interest/plant-population-b10d0a86-e6a1-051a-216e-2d27af30a060/876b0aa9-0934-a6d4-0008-69171bef479b",
-                "ewkt": "SRID=7844; POINT (-34.6513946 142.9810351)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/bb467426-b8cd-4065-8124-232b739518bf/feature-of-interest/plant-population-b10d0a86-e6a1-051a-216e-2d27af30a060/876b0aa9-0934-a6d4-0008-69171bef479b"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "876b0aa9-0934-a6d4-0008-69171bef479b",
             "geometry": {
                 "type": "Point",
@@ -2421,13 +2363,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/bb467426-b8cd-4065-8124-232b739518bf/feature-of-interest/plant-population-b421493d-e0b2-8018-6aa0-13988807c40b/876b0aa9-0934-a6d4-0008-69171bef479b",
-                "ewkt": "SRID=7844; POINT (-34.6513946 142.9810351)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/bb467426-b8cd-4065-8124-232b739518bf/feature-of-interest/plant-population-b421493d-e0b2-8018-6aa0-13988807c40b/876b0aa9-0934-a6d4-0008-69171bef479b"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "876b0aa9-0934-a6d4-0008-69171bef479b",
             "geometry": {
                 "type": "Point",
@@ -2465,13 +2406,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/bb467426-b8cd-4065-8124-232b739518bf/feature-of-interest/plant-population-bb037066-67a9-b299-bf9c-0c4167c4f8ed/876b0aa9-0934-a6d4-0008-69171bef479b",
-                "ewkt": "SRID=7844; POINT (-34.6513946 142.9810351)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/bb467426-b8cd-4065-8124-232b739518bf/feature-of-interest/plant-population-bb037066-67a9-b299-bf9c-0c4167c4f8ed/876b0aa9-0934-a6d4-0008-69171bef479b"
             }
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "876b0aa9-0934-a6d4-0008-69171bef479b",
             "geometry": {
                 "type": "Point",
@@ -2509,13 +2449,12 @@
                 "plant habit (procedure)": "Floristics - Enhanced Protocol",
                 "basis of record": "Human observation",
                 "label": "plant population",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/bb467426-b8cd-4065-8124-232b739518bf/feature-of-interest/plant-population-d4c2da3a-9479-3047-4ff5-0606cefa0be9/876b0aa9-0934-a6d4-0008-69171bef479b",
-                "ewkt": "SRID=7844; POINT (-34.6513946 142.9810351)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/bb467426-b8cd-4065-8124-232b739518bf/feature-of-interest/plant-population-d4c2da3a-9479-3047-4ff5-0606cefa0be9/876b0aa9-0934-a6d4-0008-69171bef479b"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "090fa7ee-815a-eca1-bc7c-b7f69852a030",
             "geometry": {
                 "type": "Point",
@@ -2543,13 +2482,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/fe773975-9ab4-41a5-a82a-c3f7d2d9e806/feature-of-interest/animal-occurrence-026323e3-b6b4-efd4-67ac-7896444ac976/090fa7ee-815a-eca1-bc7c-b7f69852a030",
-                "ewkt": "SRID=7844; POINT (-34.6527164 142.5412386)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/fe773975-9ab4-41a5-a82a-c3f7d2d9e806/feature-of-interest/animal-occurrence-026323e3-b6b4-efd4-67ac-7896444ac976/090fa7ee-815a-eca1-bc7c-b7f69852a030"
             }
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "090fa7ee-815a-eca1-bc7c-b7f69852a030",
             "geometry": {
                 "type": "Point",
@@ -2577,13 +2515,12 @@
                 "taxa type (procedure)": "Opportune Module",
                 "basis of record": "Human observation",
                 "label": "animal occurrence",
-                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/fe773975-9ab4-41a5-a82a-c3f7d2d9e806/feature-of-interest/animal-occurrence-2f8b8d47-4f72-fe2d-ef03-abeebb05a5f6/090fa7ee-815a-eca1-bc7c-b7f69852a030",
-                "ewkt": "SRID=7844; POINT (-34.6527164 142.5412386)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/cfeb6552-abf6-4fc2-9fe1-d62f76c8579f/submission/fe773975-9ab4-41a5-a82a-c3f7d2d9e806/feature-of-interest/animal-occurrence-2f8b8d47-4f72-fe2d-ef03-abeebb05a5f6/090fa7ee-815a-eca1-bc7c-b7f69852a030"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "0aa58173-4914-5d5f-bac6-6a7132ed646b",
             "geometry": {
                 "type": "Point",
@@ -2610,13 +2547,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/0aa58173-4914-5d5f-bac6-6a7132ed646b",
-                "ewkt": "SRID=7844; POINT (-34.5502041 142.8063942)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/0aa58173-4914-5d5f-bac6-6a7132ed646b"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "1c968cec-4e8e-5aeb-a423-24df810869fe",
             "geometry": {
                 "type": "Point",
@@ -2643,13 +2579,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/1c968cec-4e8e-5aeb-a423-24df810869fe",
-                "ewkt": "SRID=7844; POINT (-34.5484015 142.8556991)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/1c968cec-4e8e-5aeb-a423-24df810869fe"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "1d9a866c-dc79-5644-b4c6-0ca814e279b2",
             "geometry": {
                 "type": "Point",
@@ -2676,13 +2611,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/1d9a866c-dc79-5644-b4c6-0ca814e279b2",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/1d9a866c-dc79-5644-b4c6-0ca814e279b2"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "1e4b0993-8c33-5f55-85d4-61613dc05494",
             "geometry": {
                 "type": "Point",
@@ -2709,13 +2643,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/1e4b0993-8c33-5f55-85d4-61613dc05494",
-                "ewkt": "SRID=7844; POINT (-34.6528689 142.5411738)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/1e4b0993-8c33-5f55-85d4-61613dc05494"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "25d61f08-be71-57d3-9fb7-b68c0dbcd93e",
             "geometry": {
                 "type": "Point",
@@ -2742,13 +2675,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/25d61f08-be71-57d3-9fb7-b68c0dbcd93e",
-                "ewkt": "SRID=7844; POINT (-34.6429176 142.991049)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/25d61f08-be71-57d3-9fb7-b68c0dbcd93e"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "33f0dfc0-cccb-5718-887b-48c6de176d45",
             "geometry": {
                 "type": "Point",
@@ -2775,13 +2707,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/33f0dfc0-cccb-5718-887b-48c6de176d45",
-                "ewkt": "SRID=7844; POINT (-34.5642421 142.6511233)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/33f0dfc0-cccb-5718-887b-48c6de176d45"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "3c838ed1-6e05-57a1-9056-d269ade6eae8",
             "geometry": {
                 "type": "Point",
@@ -2808,13 +2739,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/3c838ed1-6e05-57a1-9056-d269ade6eae8",
-                "ewkt": "SRID=7844; POINT (-34.5642421 142.6511233)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/3c838ed1-6e05-57a1-9056-d269ade6eae8"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "40259ed1-6081-5307-a488-08497ddb7685",
             "geometry": {
                 "type": "Point",
@@ -2841,13 +2771,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/40259ed1-6081-5307-a488-08497ddb7685",
-                "ewkt": "SRID=7844; POINT (-34.5502041 142.8063942)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/40259ed1-6081-5307-a488-08497ddb7685"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "43186827-bc36-5cac-8011-f25d7205ea4d",
             "geometry": {
                 "type": "Point",
@@ -2874,13 +2803,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/43186827-bc36-5cac-8011-f25d7205ea4d",
-                "ewkt": "SRID=7844; POINT (-34.5642421 142.6511233)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/43186827-bc36-5cac-8011-f25d7205ea4d"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "431b1c37-efce-50d6-95a1-487dc862381a",
             "geometry": {
                 "type": "Point",
@@ -2907,13 +2835,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/431b1c37-efce-50d6-95a1-487dc862381a",
-                "ewkt": "SRID=7844; POINT (-34.6513946 142.9810351)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/431b1c37-efce-50d6-95a1-487dc862381a"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "44123551-4c10-5e9a-96d6-acf0990c6b71",
             "geometry": {
                 "type": "Point",
@@ -2940,13 +2867,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/44123551-4c10-5e9a-96d6-acf0990c6b71",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/44123551-4c10-5e9a-96d6-acf0990c6b71"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "4492fbe5-ee3c-5c5f-b2bb-369bdbe4baf9",
             "geometry": {
                 "type": "Point",
@@ -2973,13 +2899,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/4492fbe5-ee3c-5c5f-b2bb-369bdbe4baf9",
-                "ewkt": "SRID=7844; POINT (-34.5502041 142.8063942)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/4492fbe5-ee3c-5c5f-b2bb-369bdbe4baf9"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "44d7670e-15ad-5706-b1f1-fa7234031e5e",
             "geometry": {
                 "type": "Point",
@@ -3006,13 +2931,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/44d7670e-15ad-5706-b1f1-fa7234031e5e",
-                "ewkt": "SRID=7844; POINT (-34.6528689 142.5411738)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/44d7670e-15ad-5706-b1f1-fa7234031e5e"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "48cb7371-ece0-5679-a4d3-e9a40099d1e9",
             "geometry": {
                 "type": "Point",
@@ -3039,13 +2963,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/48cb7371-ece0-5679-a4d3-e9a40099d1e9",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/48cb7371-ece0-5679-a4d3-e9a40099d1e9"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "4bd63d04-4a0c-5618-9b90-67bf4f6dd3e0",
             "geometry": {
                 "type": "Point",
@@ -3072,13 +2995,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/4bd63d04-4a0c-5618-9b90-67bf4f6dd3e0",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/4bd63d04-4a0c-5618-9b90-67bf4f6dd3e0"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "55468721-5971-507f-a266-99865db5a323",
             "geometry": {
                 "type": "Point",
@@ -3105,13 +3027,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/55468721-5971-507f-a266-99865db5a323",
-                "ewkt": "SRID=7844; POINT (-34.6429176 142.991049)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/55468721-5971-507f-a266-99865db5a323"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "7489a058-113b-5e19-8c40-212f457093da",
             "geometry": {
                 "type": "Point",
@@ -3138,13 +3059,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/7489a058-113b-5e19-8c40-212f457093da",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/7489a058-113b-5e19-8c40-212f457093da"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "74d0ab93-ce7a-5799-99ea-a0cb916cd2c2",
             "geometry": {
                 "type": "Point",
@@ -3171,13 +3091,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/74d0ab93-ce7a-5799-99ea-a0cb916cd2c2",
-                "ewkt": "SRID=7844; POINT (-34.5484015 142.8556991)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/74d0ab93-ce7a-5799-99ea-a0cb916cd2c2"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "7c28ea06-f4c3-53c2-965a-511bf9212789",
             "geometry": {
                 "type": "Point",
@@ -3204,13 +3123,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/7c28ea06-f4c3-53c2-965a-511bf9212789",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/7c28ea06-f4c3-53c2-965a-511bf9212789"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "87cd4e4c-e0a5-53ff-bea7-8898fc17595c",
             "geometry": {
                 "type": "Point",
@@ -3237,13 +3155,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/87cd4e4c-e0a5-53ff-bea7-8898fc17595c",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/87cd4e4c-e0a5-53ff-bea7-8898fc17595c"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "9125ef9e-5f56-56ec-a919-0e8007b84841",
             "geometry": {
                 "type": "Point",
@@ -3270,13 +3187,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/9125ef9e-5f56-56ec-a919-0e8007b84841",
-                "ewkt": "SRID=7844; POINT (-34.6513946 142.9810351)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/9125ef9e-5f56-56ec-a919-0e8007b84841"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "972f3763-5e4b-5647-80fc-5d0b62517508",
             "geometry": {
                 "type": "Point",
@@ -3303,13 +3219,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/972f3763-5e4b-5647-80fc-5d0b62517508",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/972f3763-5e4b-5647-80fc-5d0b62517508"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "9a9a6530-f665-5328-b908-dcc62a8b4dc8",
             "geometry": {
                 "type": "Point",
@@ -3336,13 +3251,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/9a9a6530-f665-5328-b908-dcc62a8b4dc8",
-                "ewkt": "SRID=7844; POINT (-34.5502041 142.8063942)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/9a9a6530-f665-5328-b908-dcc62a8b4dc8"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "a0e6268b-d1ec-5f35-bdda-6d09aec424bb",
             "geometry": {
                 "type": "Point",
@@ -3369,13 +3283,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/a0e6268b-d1ec-5f35-bdda-6d09aec424bb",
-                "ewkt": "SRID=7844; POINT (-34.6429176 142.991049)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/a0e6268b-d1ec-5f35-bdda-6d09aec424bb"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "a2942f09-c813-521f-9d5f-66288983fa96",
             "geometry": {
                 "type": "Point",
@@ -3402,13 +3315,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/a2942f09-c813-521f-9d5f-66288983fa96",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/a2942f09-c813-521f-9d5f-66288983fa96"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "a9c8a8a4-af41-5472-89cc-35ce6c827e20",
             "geometry": {
                 "type": "Point",
@@ -3435,13 +3347,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/a9c8a8a4-af41-5472-89cc-35ce6c827e20",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/a9c8a8a4-af41-5472-89cc-35ce6c827e20"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "b0037ea1-3649-5baa-b4c8-ff278caae7fd",
             "geometry": {
                 "type": "Point",
@@ -3468,13 +3379,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/b0037ea1-3649-5baa-b4c8-ff278caae7fd",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/b0037ea1-3649-5baa-b4c8-ff278caae7fd"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "b2e66f36-c980-58d1-9ebf-cfeeb9b4436a",
             "geometry": {
                 "type": "Point",
@@ -3501,13 +3411,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/b2e66f36-c980-58d1-9ebf-cfeeb9b4436a",
-                "ewkt": "SRID=7844; POINT (-34.6429176 142.991049)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/b2e66f36-c980-58d1-9ebf-cfeeb9b4436a"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "b30fbef9-ed43-5f46-bc76-94ee3eb97739",
             "geometry": {
                 "type": "Point",
@@ -3534,13 +3443,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/b30fbef9-ed43-5f46-bc76-94ee3eb97739",
-                "ewkt": "SRID=7844; POINT (-34.5642421 142.6511233)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/b30fbef9-ed43-5f46-bc76-94ee3eb97739"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "b328c9b9-0032-57a8-addb-f9dab14dfe07",
             "geometry": {
                 "type": "Point",
@@ -3567,13 +3475,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/b328c9b9-0032-57a8-addb-f9dab14dfe07",
-                "ewkt": "SRID=7844; POINT (-34.6429176 142.991049)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/b328c9b9-0032-57a8-addb-f9dab14dfe07"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "b71458ec-35f1-54bf-a8be-ddbc0b915ad8",
             "geometry": {
                 "type": "Point",
@@ -3600,13 +3507,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/b71458ec-35f1-54bf-a8be-ddbc0b915ad8",
-                "ewkt": "SRID=7844; POINT (-34.5342077 142.7486586)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/b71458ec-35f1-54bf-a8be-ddbc0b915ad8"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "b8ac7ed6-afb3-5732-9688-52abeb62bc7c",
             "geometry": {
                 "type": "Point",
@@ -3633,13 +3539,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/b8ac7ed6-afb3-5732-9688-52abeb62bc7c",
-                "ewkt": "SRID=7844; POINT (-34.6513946 142.9810351)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/b8ac7ed6-afb3-5732-9688-52abeb62bc7c"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "c3e08cde-3727-528e-a1a6-0ff9a1a7f03b",
             "geometry": {
                 "type": "Point",
@@ -3666,13 +3571,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/c3e08cde-3727-528e-a1a6-0ff9a1a7f03b",
-                "ewkt": "SRID=7844; POINT (-34.6528689 142.5411738)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/c3e08cde-3727-528e-a1a6-0ff9a1a7f03b"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "d69e4e16-ad80-5e51-9491-6159434d8d2d",
             "geometry": {
                 "type": "Point",
@@ -3699,13 +3603,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/d69e4e16-ad80-5e51-9491-6159434d8d2d",
-                "ewkt": "SRID=7844; POINT (-34.5484015 142.8556991)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/d69e4e16-ad80-5e51-9491-6159434d8d2d"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "e38c611f-7f8f-5b59-bc4f-c344f5fc2b51",
             "geometry": {
                 "type": "Point",
@@ -3732,13 +3635,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/e38c611f-7f8f-5b59-bc4f-c344f5fc2b51",
-                "ewkt": "SRID=7844; POINT (-34.6513946 142.9810351)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/e38c611f-7f8f-5b59-bc4f-c344f5fc2b51"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "e3ba3f40-d65e-5912-8246-e62cf963b961",
             "geometry": {
                 "type": "Point",
@@ -3765,13 +3667,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/e3ba3f40-d65e-5912-8246-e62cf963b961",
-                "ewkt": "SRID=7844; POINT (-34.6528689 142.5411738)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/e3ba3f40-d65e-5912-8246-e62cf963b961"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "f2c4db3a-47df-5046-9679-dca77dd9c5f0",
             "geometry": {
                 "type": "Point",
@@ -3798,13 +3699,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/f2c4db3a-47df-5046-9679-dca77dd9c5f0",
-                "ewkt": "SRID=7844; POINT (-34.5642421 142.6511233)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/f2c4db3a-47df-5046-9679-dca77dd9c5f0"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "f47417d5-a119-54c9-b8ce-ed42f6d8bff1",
             "geometry": {
                 "type": "Point",
@@ -3831,13 +3731,12 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Standard Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/f47417d5-a119-54c9-b8ce-ed42f6d8bff1",
-                "ewkt": "SRID=7844; POINT (-34.6528689 142.5411738)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/f47417d5-a119-54c9-b8ce-ed42f6d8bff1"
             }
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "fe7b17a1-9d64-599f-93cd-0467c9e70213",
             "geometry": {
                 "type": "Point",
@@ -3864,8 +3763,7 @@
                 "basis of record": "Human observation",
                 "label": "plant specimen; plant specimen collection",
                 "usedProcedure": "Floristics - Enhanced Protocol",
-                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/fe7b17a1-9d64-599f-93cd-0467c9e70213",
-                "ewkt": "SRID=7844; POINT (-34.6429176 142.991049)"
+                "uri": "https://linked.data.gov.au/dataset/bdr/occurrences/fe7b17a1-9d64-599f-93cd-0467c9e70213"
             }
         }
     ]

@@ -50,7 +50,11 @@ The empty dictionary is a failure result, not valid GeoJSON. The file-conversion
 as `{}` too, so check validation messages when processing invalid input. RDF parsing errors raise exceptions.
 
 Use `kind="human"` for display labels and flattened observation properties instead of the default machine-oriented
-properties. To put all typed features into a generated collection, pass `collection_label="My collection"`.
+properties. Generated Feature labels use the top-level `name` member, with hyphenated UUIDs preserved; labels with
+space-separated UUID groups are normalized back to hyphenated UUIDs. FeatureCollection titles still use `title`.
+The human view does not generate an `ewkt` property alongside the GeoJSON geometry.
+
+To put all typed features into a generated collection, pass `collection_label="My collection"`.
 This also forces a FeatureCollection for a single feature. Without this option, only the first matching collection
 is converted when the graph contains several feature collections; selection order is not guaranteed.
 Pass `fc_uri=URIRef(...)` to select a known collection. If it is not found, conversion falls back to all typed features.

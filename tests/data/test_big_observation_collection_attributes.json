@@ -13,7 +13,7 @@
     "features": [
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8dc32901-3c9e-0f78-332a-cc850d5cefaa",
             "geometry": {
                 "type": "Point",
@@ -189,7 +189,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8dc32901-3c9e-0f78-332a-cc850d5cefaa",
             "geometry": {
                 "type": "Point",
@@ -383,7 +383,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8dc32901-3c9e-0f78-332a-cc850d5cefaa",
             "geometry": {
                 "type": "Point",
@@ -577,7 +577,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8dc32901-3c9e-0f78-332a-cc850d5cefaa",
             "geometry": {
                 "type": "Point",
@@ -771,7 +771,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8dc32901-3c9e-0f78-332a-cc850d5cefaa",
             "geometry": {
                 "type": "Point",
@@ -965,7 +965,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8dc32901-3c9e-0f78-332a-cc850d5cefaa",
             "geometry": {
                 "type": "Point",
@@ -1116,7 +1116,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8dc32901-3c9e-0f78-332a-cc850d5cefaa",
             "geometry": {
                 "type": "Point",
@@ -1267,7 +1267,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "4ac09bc8-ff50-50e8-b0db-3a165428abe3",
             "geometry": {
                 "type": "Point",
@@ -1443,7 +1443,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "4ac09bc8-ff50-50e8-b0db-3a165428abe3",
             "geometry": {
                 "type": "Point",
@@ -1619,7 +1619,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "4ac09bc8-ff50-50e8-b0db-3a165428abe3",
             "geometry": {
                 "type": "Point",
@@ -1795,7 +1795,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "4ac09bc8-ff50-50e8-b0db-3a165428abe3",
             "geometry": {
                 "type": "Point",
@@ -1971,7 +1971,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "4ac09bc8-ff50-50e8-b0db-3a165428abe3",
             "geometry": {
                 "type": "Point",
@@ -2147,7 +2147,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "4ac09bc8-ff50-50e8-b0db-3a165428abe3",
             "geometry": {
                 "type": "Point",
@@ -2323,7 +2323,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "3c6a774a-296d-3e9f-5715-8d99a4fd945d",
             "geometry": {
                 "type": "Point",
@@ -2452,7 +2452,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "543e3486-884a-e446-afff-8e771dd9bf49",
             "geometry": {
                 "type": "Point",
@@ -2581,7 +2581,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "543e3486-884a-e446-afff-8e771dd9bf49",
             "geometry": {
                 "type": "Point",
@@ -2710,7 +2710,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "543e3486-884a-e446-afff-8e771dd9bf49",
             "geometry": {
                 "type": "Point",
@@ -2839,7 +2839,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "543e3486-884a-e446-afff-8e771dd9bf49",
             "geometry": {
                 "type": "Point",
@@ -2968,7 +2968,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "543e3486-884a-e446-afff-8e771dd9bf49",
             "geometry": {
                 "type": "Point",
@@ -3097,7 +3097,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "543e3486-884a-e446-afff-8e771dd9bf49",
             "geometry": {
                 "type": "Point",
@@ -3226,7 +3226,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -3355,7 +3355,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -3484,7 +3484,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -3613,7 +3613,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -3742,7 +3742,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -3871,7 +3871,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -4000,7 +4000,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -4129,7 +4129,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "0376ee6d-dc74-4a91-e67a-271e3e7fbc50",
             "geometry": {
                 "type": "Point",
@@ -4258,7 +4258,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "28de0cc1-64df-5d4c-7eec-51e612d88312",
             "geometry": {
                 "type": "Point",
@@ -4434,7 +4434,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "28de0cc1-64df-5d4c-7eec-51e612d88312",
             "geometry": {
                 "type": "Point",
@@ -4610,7 +4610,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "28de0cc1-64df-5d4c-7eec-51e612d88312",
             "geometry": {
                 "type": "Point",
@@ -4786,7 +4786,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8e089b3f-4fc9-472d-816e-aca2d279c032",
             "geometry": {
                 "type": "Point",
@@ -4937,7 +4937,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8e089b3f-4fc9-472d-816e-aca2d279c032",
             "geometry": {
                 "type": "Point",
@@ -5088,7 +5088,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8e089b3f-4fc9-472d-816e-aca2d279c032",
             "geometry": {
                 "type": "Point",
@@ -5239,7 +5239,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "8e089b3f-4fc9-472d-816e-aca2d279c032",
             "geometry": {
                 "type": "Point",
@@ -5390,7 +5390,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -5566,7 +5566,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -5742,7 +5742,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -5936,7 +5936,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -6130,7 +6130,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -6306,7 +6306,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -6482,7 +6482,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -6676,7 +6676,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -6852,7 +6852,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -7028,7 +7028,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -7240,7 +7240,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -7434,7 +7434,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "9cb89c55-e56b-35ad-e407-084bc5edc6e2",
             "geometry": {
                 "type": "Point",
@@ -7628,7 +7628,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
             "geometry": {
                 "type": "Point",
@@ -7804,7 +7804,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
             "geometry": {
                 "type": "Point",
@@ -7980,7 +7980,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
             "geometry": {
                 "type": "Point",
@@ -8156,7 +8156,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
             "geometry": {
                 "type": "Point",
@@ -8332,7 +8332,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "04e92ac7-d6c9-815b-6c4e-659d50ccd54f",
             "geometry": {
                 "type": "Point",
@@ -8508,7 +8508,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "a2e3d33f-863c-a93b-2cd0-3ebebccb16d5",
             "geometry": {
                 "type": "Point",
@@ -8702,7 +8702,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "a2e3d33f-863c-a93b-2cd0-3ebebccb16d5",
             "geometry": {
                 "type": "Point",
@@ -8932,7 +8932,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "a2e3d33f-863c-a93b-2cd0-3ebebccb16d5",
             "geometry": {
                 "type": "Point",
@@ -9126,7 +9126,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "a2e3d33f-863c-a93b-2cd0-3ebebccb16d5",
             "geometry": {
                 "type": "Point",
@@ -9320,7 +9320,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "876b0aa9-0934-a6d4-0008-69171bef479b",
             "geometry": {
                 "type": "Point",
@@ -9496,7 +9496,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "876b0aa9-0934-a6d4-0008-69171bef479b",
             "geometry": {
                 "type": "Point",
@@ -9672,7 +9672,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "876b0aa9-0934-a6d4-0008-69171bef479b",
             "geometry": {
                 "type": "Point",
@@ -9823,7 +9823,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "876b0aa9-0934-a6d4-0008-69171bef479b",
             "geometry": {
                 "type": "Point",
@@ -10017,7 +10017,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant population",
+            "name": "plant population",
             "id": "876b0aa9-0934-a6d4-0008-69171bef479b",
             "geometry": {
                 "type": "Point",
@@ -10193,7 +10193,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "090fa7ee-815a-eca1-bc7c-b7f69852a030",
             "geometry": {
                 "type": "Point",
@@ -10322,7 +10322,7 @@
         },
         {
             "type": "Feature",
-            "title": "animal occurrence",
+            "name": "animal occurrence",
             "id": "090fa7ee-815a-eca1-bc7c-b7f69852a030",
             "geometry": {
                 "type": "Point",
@@ -10455,7 +10455,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "0aa58173-4914-5d5f-bac6-6a7132ed646b",
             "geometry": {
                 "type": "Point",
@@ -10556,7 +10556,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "1c968cec-4e8e-5aeb-a423-24df810869fe",
             "geometry": {
                 "type": "Point",
@@ -10643,7 +10643,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "1d9a866c-dc79-5644-b4c6-0ca814e279b2",
             "geometry": {
                 "type": "Point",
@@ -10737,7 +10737,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "1e4b0993-8c33-5f55-85d4-61613dc05494",
             "geometry": {
                 "type": "Point",
@@ -10824,7 +10824,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "25d61f08-be71-57d3-9fb7-b68c0dbcd93e",
             "geometry": {
                 "type": "Point",
@@ -10911,7 +10911,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "33f0dfc0-cccb-5718-887b-48c6de176d45",
             "geometry": {
                 "type": "Point",
@@ -10998,7 +10998,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "3c838ed1-6e05-57a1-9056-d269ade6eae8",
             "geometry": {
                 "type": "Point",
@@ -11085,7 +11085,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "40259ed1-6081-5307-a488-08497ddb7685",
             "geometry": {
                 "type": "Point",
@@ -11179,7 +11179,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "43186827-bc36-5cac-8011-f25d7205ea4d",
             "geometry": {
                 "type": "Point",
@@ -11266,7 +11266,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "431b1c37-efce-50d6-95a1-487dc862381a",
             "geometry": {
                 "type": "Point",
@@ -11360,7 +11360,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "44123551-4c10-5e9a-96d6-acf0990c6b71",
             "geometry": {
                 "type": "Point",
@@ -11454,7 +11454,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "4492fbe5-ee3c-5c5f-b2bb-369bdbe4baf9",
             "geometry": {
                 "type": "Point",
@@ -11541,7 +11541,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "44d7670e-15ad-5706-b1f1-fa7234031e5e",
             "geometry": {
                 "type": "Point",
@@ -11635,7 +11635,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "48cb7371-ece0-5679-a4d3-e9a40099d1e9",
             "geometry": {
                 "type": "Point",
@@ -11729,7 +11729,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "4bd63d04-4a0c-5618-9b90-67bf4f6dd3e0",
             "geometry": {
                 "type": "Point",
@@ -11823,7 +11823,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "55468721-5971-507f-a266-99865db5a323",
             "geometry": {
                 "type": "Point",
@@ -11910,7 +11910,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "7489a058-113b-5e19-8c40-212f457093da",
             "geometry": {
                 "type": "Point",
@@ -12011,7 +12011,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "74d0ab93-ce7a-5799-99ea-a0cb916cd2c2",
             "geometry": {
                 "type": "Point",
@@ -12098,7 +12098,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "7c28ea06-f4c3-53c2-965a-511bf9212789",
             "geometry": {
                 "type": "Point",
@@ -12192,7 +12192,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "87cd4e4c-e0a5-53ff-bea7-8898fc17595c",
             "geometry": {
                 "type": "Point",
@@ -12286,7 +12286,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "9125ef9e-5f56-56ec-a919-0e8007b84841",
             "geometry": {
                 "type": "Point",
@@ -12373,7 +12373,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "972f3763-5e4b-5647-80fc-5d0b62517508",
             "geometry": {
                 "type": "Point",
@@ -12467,7 +12467,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "9a9a6530-f665-5328-b908-dcc62a8b4dc8",
             "geometry": {
                 "type": "Point",
@@ -12561,7 +12561,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "a0e6268b-d1ec-5f35-bdda-6d09aec424bb",
             "geometry": {
                 "type": "Point",
@@ -12648,7 +12648,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "a2942f09-c813-521f-9d5f-66288983fa96",
             "geometry": {
                 "type": "Point",
@@ -12742,7 +12742,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "a9c8a8a4-af41-5472-89cc-35ce6c827e20",
             "geometry": {
                 "type": "Point",
@@ -12843,7 +12843,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "b0037ea1-3649-5baa-b4c8-ff278caae7fd",
             "geometry": {
                 "type": "Point",
@@ -12937,7 +12937,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "b2e66f36-c980-58d1-9ebf-cfeeb9b4436a",
             "geometry": {
                 "type": "Point",
@@ -13024,7 +13024,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "b30fbef9-ed43-5f46-bc76-94ee3eb97739",
             "geometry": {
                 "type": "Point",
@@ -13111,7 +13111,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "b328c9b9-0032-57a8-addb-f9dab14dfe07",
             "geometry": {
                 "type": "Point",
@@ -13198,7 +13198,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "b71458ec-35f1-54bf-a8be-ddbc0b915ad8",
             "geometry": {
                 "type": "Point",
@@ -13292,7 +13292,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "b8ac7ed6-afb3-5732-9688-52abeb62bc7c",
             "geometry": {
                 "type": "Point",
@@ -13379,7 +13379,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "c3e08cde-3727-528e-a1a6-0ff9a1a7f03b",
             "geometry": {
                 "type": "Point",
@@ -13473,7 +13473,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "d69e4e16-ad80-5e51-9491-6159434d8d2d",
             "geometry": {
                 "type": "Point",
@@ -13560,7 +13560,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "e38c611f-7f8f-5b59-bc4f-c344f5fc2b51",
             "geometry": {
                 "type": "Point",
@@ -13647,7 +13647,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "e3ba3f40-d65e-5912-8246-e62cf963b961",
             "geometry": {
                 "type": "Point",
@@ -13741,7 +13741,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "f2c4db3a-47df-5046-9679-dca77dd9c5f0",
             "geometry": {
                 "type": "Point",
@@ -13828,7 +13828,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "f47417d5-a119-54c9-b8ce-ed42f6d8bff1",
             "geometry": {
                 "type": "Point",
@@ -13922,7 +13922,7 @@
         },
         {
             "type": "Feature",
-            "title": "plant specimen",
+            "name": "plant specimen",
             "id": "fe7b17a1-9d64-599f-93cd-0467c9e70213",
             "geometry": {
                 "type": "Point",
